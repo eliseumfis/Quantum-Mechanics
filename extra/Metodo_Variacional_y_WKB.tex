@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Configuración de página
+\geometry{top=3cm,bottom=3cm,left=2.5cm,right=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Métodos de Aproximación --- Mecánica Cuántica}
+\lfoot{Departamento de Física}
+\rfoot{Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Definición de colores
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{lightgray}{gray}{0.95}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,      
+    urlcolor=darkblue,
+    citecolor=darkblue,
+}
+
+% Macros útiles para notación de Dirac y operadores
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\bracket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expectation}[3]{\langle #1 | #2 | #3 \rangle}
+\newcommand{\op}[1]{\hat{#1}}
+\newcommand{\ham}{\op{H}}
+\newcommand{\pt}{\op{T}}
+\newcommand{\pv}{\op{V}}
+\newcommand{\dx}{\text{d}x}
+\newcommand{\dr}{\text{d}^3r}
+
+% Caja para fórmulas destacadas
+\newcommand{\formulabox}[1]{
+    \begin{center}
+    \colorbox{lightgray}{
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{
+            \vspace{0.25cm}
+            \centering #1
+            \vspace{0.25cm}
+        }
+    }
+    \end{center}
+}
+
+\title{\textbf{Métodos de Aproximación para Estados Estacionarios:\\Método Variacional y Aproximación WKB}\\
+\large Summary, Formula Sheet, Worked Examples and Synthesis (Based on Zettili)}
+\author{\textbf{Departamento de Física} --- Quantum Mechanics Study Repository}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento proporciona una guía de estudio exhaustiva, detallada y rigurosa sobre los dos métodos de aproximación no perturbativos más importantes para resolver estados estacionarios en mecánica cuántica: el \textbf{Método Variacional} y la \textbf{Aproximación WKB} (Wentzel-Kramers-Brillouin). Basado rigurosamente en la exposición teórica y didáctica del libro de \textit{Nouredine Zettili (Quantum Mechanics: Concepts and Applications)}, este material sintetiza la teoría formal, recopila las fórmulas esenciales en un formato de referencia rápido (formulario), expone ejemplos clásicos resueltos paso a paso y establece una síntesis comparativa de ambos métodos. Se omiten por el momento las teorías de perturbaciones para centrarse de forma exclusiva y profunda en estas dos herramientas fundamentales.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Método Variacional}
+% =============================================================================
+
+El método variacional es una técnica extremadamente potente para estimar los niveles de energía de un sistema, especialmente el estado fundamental (y a veces los primeros estados excitados), cuando la ecuación de Schrödinger no se puede resolver exactamente. A diferencia de la teoría de perturbaciones, el método variacional no requiere la existencia de un término perturbativo pequeño en el Hamiltoniano.
+
+\subsection{Fundamento Teórico y Principio Variacional}
+Consideremos un sistema físico cuyo Hamiltoniano $\ham$ es independiente del tiempo, y cuyos autoestados exactos (desconocidos) $\ket{\psi_n}$ satisfacen la ecuación de autovalores:
+\begin{equation}
+    \ham \ket{\psi_n} = E_n \ket{\psi_n}
+\end{equation}
+Asumimos que el espectro de energías es discreto y está ordenado tal que $E_0 < E_1 < E_2 < \dots$, donde $E_0$ es la energía exacta del estado fundamental.
+
+El \textbf{Principio Variacional} establece que la expectativa del Hamiltoniano $\ham$ con respecto a cualquier función de onda arbitraria y normalizable $\ket{\Phi}$ (denominada \textit{función de prueba} o \textit{trial wavefunction}) es siempre mayor o igual a la energía exacta del estado fundamental $E_0$:
+
+\formulabox{
+    \begin{equation}
+        E(\Phi) = \frac{\expectation{\Phi}{\ham}{\Phi}}{\bracket{\Phi}{\Phi}} \ge E_0
+    \end{equation}
+}
+
+La igualdad se cumple si y solo si $\ket{\Phi}$ es idéntica al verdadero estado fundamental $\ket{\psi_0}$ del sistema.
+
+\subsubsection{Demostración Formal}
+Puesto que los autoestados exactos $\{\ket{\psi_n}\}$ forman una base completa y ortonormal del espacio de Hilbert, podemos expandir la función de prueba $\ket{\Phi}$ en términos de dicha base:
+\begin{equation}
+    \ket{\Phi} = \sum_{n} a_n \ket{\psi_n}
+\end{equation}
+Donde los coeficientes de expansión son $a_n = \bracket{\psi_n}{\Phi}$. Calculemos la norma y el valor esperado del Hamiltoniano:
+\begin{equation}
+    \bracket{\Phi}{\Phi} = \sum_{n} |a_n|^2
+\end{equation}
+\begin{equation}
+    \expectation{\Phi}{\ham}{\Phi} = \sum_{n, m} a_n^* a_m \expectation{\psi_n}{\ham}{\psi_m} = \sum_{n, m} a_n^* a_m E_m \delta_{nm} = \sum_{n} |a_n|^2 E_n
+\end{equation}
+
+Restemos $E_0$ al valor de $E(\Phi)$:
+\begin{equation}
+    E(\Phi) - E_0 = \frac{\sum_{n} |a_n|^2 E_n}{\sum_{n} |a_n|^2} - E_0 = \frac{\sum_{n} |a_n|^2 (E_n - E_0)}{\sum_{n} |a_n|^2}
+\end{equation}
+Dado que $E_0$ es la energía más baja, todos los términos $E_n - E_0 \ge 0$. Puesto que $|a_n|^2 \ge 0$, el numerador es una suma de términos no negativos. El denominador $\sum |a_n|^2$ también es estrictamente positivo para cualquier función no nula. Por lo tanto:
+\begin{equation}
+    E(\Phi) - E_0 \ge 0 \implies E(\Phi) \ge E_0
+\end{equation}
+Esto demuestra de manera matemática rigurosa el principio variacional.
+
+\subsection{Procedimiento Metódico de Aplicación}
+Para aplicar el método variacional de forma práctica, se sigue un algoritmo sistemático de cuatro pasos:
+
+\begin{enumerate}
+    \item \textbf{Selección de la función de prueba:} Se propone una función de prueba $\ket{\Phi(\alpha, \beta, \dots)}$ que dependa de uno o más parámetros reales ajustables $(\alpha, \beta, \dots)$, conocidos como \textit{parámetros variacionales}. La elección de la función debe guiarse por la intuición física, respetando estrictamente las condiciones de contorno del problema, la simetría del potencial y el número de nodos esperados (cero para el estado fundamental).
+    \item \textbf{Cálculo de la energía variacional:} Se calcula la integral de energía como función de los parámetros variacionales:
+    \begin{equation}
+        E(\alpha, \beta, \dots) = \frac{\expectation{\Phi(\alpha, \beta, \dots)}{\ham}{\Phi(\alpha, \beta, \dots)}}{\bracket{\Phi(\alpha, \beta, \dots)}{\Phi(\alpha, \beta, \dots)}}
+    \end{equation}
+    \item \textbf{Minimización respecto a los parámetros:} Se encuentran los valores óptimos de los parámetros $(\alpha_0, \beta_0, \dots)$ derivando la función $E(\alpha, \beta, \dots)$ e igualando a cero:
+    \begin{equation}
+        \frac{\partial E}{\partial \alpha} = 0, \quad \frac{\partial E}{\partial \beta} = 0, \quad \dots
+    \end{equation}
+    Se verifica que estos extremos correspondan a mínimos mediante el análisis de las segundas derivadas (matriz Hessiana).
+    \item \textbf{Estimación final:} Se sustituyen los parámetros optimizados en la función de energía para obtener la cota superior óptima del estado fundamental:
+    \begin{equation}
+        E_0 \le E_{\text{mín}} = E(\alpha_0, \beta_0, \dots)
+    \end{equation}
+    La función de onda aproximada es $\ket{\Phi(\alpha_0, \beta_0, \dots)}$.
+\end{enumerate}
+
+\subsection{Generalización para Estados Excitados}
+Aunque el método variacional está naturalmente diseñado para el estado fundamental, puede extenderse a estados excitados bajo dos enfoques principales:
+
+\subsubsection{1. Enfoque de Ortogonalidad Estricta}
+Si deseamos aproximar la energía del primer estado excitado $E_1$, debemos elegir una función de prueba $\ket{\Phi_1}$ que sea ortogonal al verdadero estado fundamental $\ket{\psi_0}$: $\bracket{\psi_0}{\Phi_1} = 0$. Bajo esta condición:
+\begin{equation}
+    E(\Phi_1) = \frac{\expectation{\Phi_1}{\ham}{\Phi_1}}{\bracket{\Phi_1}{\Phi_1}} \ge E_1
+\end{equation}
+En la práctica, como no conocemos $\ket{\psi_0}$, usualmente ortogonalizamos $\ket{\Phi_1}$ con respecto a la función de prueba optimizada del estado fundamental $\ket{\Phi_0}$: $\bracket{\Phi_0}{\Phi_1} = 0$. Esto introduce un pequeño error sistemático, pero sigue proporcionando estimaciones razonablemente buenas para $E_1$.
+
+\subsubsection{2. Enfoque de Simetría}
+Si el Hamiltoniano posee alguna simetría espacial (por ejemplo, paridad), sus autoestados se dividen en subespacios con autovalores de simetría definidos (estados pares e impares). Puesto que el estado fundamental del oscilador armónico o de un pozo simétrico es siempre par, el primer estado excitado debe ser impar.
+Si proponemos una función de prueba $\ket{\Phi_{\text{impar}}}$ que sea estrictamente impar, dicha función será automáticamente ortogonal a todos los estados pares (incluido el estado fundamental real). En este caso, el principio variacional garantiza:
+\begin{equation}
+    E(\Phi_{\text{impar}}) \ge E_1
+\end{equation}
+Este método de selección por simetría es exacto y no requiere conocer explícitamente el estado fundamental previo.
+
+\subsubsection{3. Método de Rayleigh-Ritz}
+Consiste en expandir la función de prueba como una combinación lineal de $N$ funciones base $\{\ket{\phi_i}\}$ conocidas:
+\begin{equation}
+    \ket{\Phi} = \sum_{i=1}^{N} c_i \ket{\phi_i}
+\end{equation}
+Minimizar $E(\Phi)$ con respecto a los coeficientes complejos $c_i$ conduce a un problema de autovalores generalizado de matriz:
+\begin{equation}
+    \sum_{j=1}^N (H_{ij} - E S_{ij}) c_j = 0
+\end{equation}
+Donde $H_{ij} = \expectation{\phi_i}{\ham}{\phi_j}$ y $S_{ij} = \bracket{\phi_i}{\phi_j}$ es la matriz de solapamiento. Las $N$ raíces del determinante secular $\det(\mathbf{H} - E \mathbf{S}) = 0$ proporcionan cotas superiores para las energías de los primeros $N$ estados del sistema ($E_0, E_1, \dots, E_{N-1}$). Este teorema se conoce como el Teorema de Hylleraas-Undheim.
+
+\newpage
+
+% =============================================================================
+\section{Aproximación WKB (Wentzel-Kramers-Brillouin)}
+% =============================================================================
+
+La aproximación WKB es un método semiclásico diseñado para resolver la ecuación de Schrödinger unidimensional independiente del tiempo para potenciales que varían lentamente en el espacio. Es particularmente útil para estimar niveles de energía de pozos de potencial arbitrarios, y para calcular coeficientes de transmisión a través de barreras de potencial (efecto túnel).
+
+\subsection{Fundamento Teórico y Límite Semiclásico}
+Consideremos la ecuación de Schrödinger 1D:
+\begin{equation}
+    -\frac{\hbar^2}{2m} \frac{\text{d}^2\psi}{\text{d}x^2} + V(x)\psi(x) = E\psi(x) \implies \frac{\text{d}^2\psi}{\text{d}x^2} + \frac{p^2(x)}{\hbar^2}\psi(x) = 0
+\end{equation}
+Donde definimos el impulso clásico local de la partícula como:
+\begin{equation}
+    p(x) = \sqrt{2m(E - V(x))}
+\end{equation}
+
+Si el potencial $V(x)$ fuera estrictamente constante, las soluciones serían de la forma $\psi(x) = A e^{\pm i p x/\hbar}$. Para un potencial $V(x)$ variable, proponemos una solución general inspirada en la formulación de Hamilton-Jacobi, expresando la función de onda en términos de una amplitud $A(x)$ y una fase o acción clásica $S(x)$, ambas reales:
+\begin{equation}
+    \psi(x) = A(x) e^{\frac{i}{\hbar}S(x)}
+\end{equation}
+Sustituyendo esta propuesta en la ecuación de Schrödinger y separando la parte real y la imaginaria, obtenemos el sistema de ecuaciones acopladas:
+\begin{equation}
+    (S'(x))^2 - p^2(x) = \hbar^2 \frac{A''(x)}{A(x)} \quad \text{(Parte Real)}
+\end{equation}
+\begin{equation}
+    2 A'(x) S'(x) + A(x) S''(x) = 0 \implies \frac{\text{d}}{\text{d}x}\left( A^2(x) S'(x) \right) = 0 \quad \text{(Parte Imaginaria)}
+\end{equation}
+
+El \textbf{límite semiclásico} consiste en asumir que el término cuántico proporcional a $\hbar^2$ en la ecuación real es despreciable en comparación con el término clásico $(S')^2 - p^2$. Es decir:
+\begin{equation}
+    \hbar^2 \left| \frac{A''(x)}{A(x)} \right| \ll p^2(x) \implies (S'(x))^2 \approx p^2(x) \implies S'(x) \approx \pm p(x)
+\end{equation}
+Integrando directamente, la fase clásica es:
+\begin{equation}
+    S(x) \approx \pm \int^{x} p(x') \text{d}x'
+\end{equation}
+
+Por su parte, de la parte imaginaria integrada deducimos la amplitud:
+\begin{equation}
+    A^2(x) S'(x) = C^2 \implies A(x) = \frac{C}{\sqrt{|S'(x)|}} \approx \frac{C}{\sqrt{p(x)}}
+\end{equation}
+
+De este modo, combinando la amplitud y la fase obtenemos la **función de onda WKB de primer orden**:
+
+\formulabox{
+    \textbf{Región Clásicamente Permitida ($E > V(x)$):}\\
+    \vspace{0.1cm}
+    $$\psi(x) \approx \frac{C_+}{\sqrt{p(x)}} \exp\left( \frac{i}{\hbar} \int^x p(x') \text{d}x' \right) + \frac{C_-}{\sqrt{p(x)}} \exp\left( -\frac{i}{\hbar} \int^x p(x') \text{d}x' \right)$$
+    $$\psi(x) \approx \frac{A}{\sqrt{p(x)}} \sin\left( \frac{1}{\hbar} \int^x p(x') \text{d}x' + \phi \right)$$
+}
+
+Si $E < V(x)$, el impulso clásico se vuelve imaginario. Definiendo la cantidad real $|p(x)| = \sqrt{2m(V(x) - E)}$, la solución decae o crece exponencialmente:
+
+\formulabox{
+    \textbf{Región Clásicamente Prohibida ($E < V(x)$):}\\
+    \vspace{0.1cm}
+    $$\psi(x) \approx \frac{D_+}{\sqrt{|p(x)|}} \exp\left( \frac{1}{\hbar} \int^x |p(x')| \text{d}x' \right) + \frac{D_-}{\sqrt{|p(x)|}} \exp\left( -\frac{1}{\hbar} \int^x |p(x')| \text{d}x' \right)$$
+}
+
+\subsection{Criterio de Validez de la Aproximación WKB}
+El método es válido si el cambio espacial del potencial es pequeño a lo largo de distancias comparables con la longitud de onda de de Broglie de la partícula $\lambda(x) = \hbar / p(x)$. Cuantitativamente, exigimos:
+\begin{equation}
+    \left| \frac{\text{d}\lambda(x)}{\text{d}x} \right| \ll 1 \implies \hbar \left| \frac{\text{d}p/\text{dx}}{p^2} \right| \ll 1 \implies m \hbar \left| \frac{\text{d}V/\text{d}x}{p^3} \right| \ll 1
+\end{equation}
+
+Este criterio evidencia que la aproximación WKB \textbf{falla catastróficamente} en los llamados \textbf{puntos de retorno clásicos} (turning points), definidos como los puntos $x_c$ donde $E = V(x_c)$. En estos puntos, $p(x_c) = 0$, lo que hace que la longitud de onda de de Broglie tienda a infinito y las funciones de onda WKB diverjan artificialmente ($\psi(x) \propto 1/\sqrt{p} \to \infty$).
+
+\subsection{Puntos de Retorno y Funciones de Conexión}
+Para salvar la divergencia en los puntos de retorno $x_c$, se utiliza el método de conexión de Langer. Se linealiza el potencial cerca del punto de retorno: $V(x) - E \approx F_0 (x - x_c)$, donde la ecuación de Schrödinger se puede resolver exactamente en términos de funciones de Airy $\text{Ai}(z)$ y $\text{Bi}(z)$. 
+
+Al empalmar asintóticamente la solución exacta de Airy (válida cerca de $x_c$) con las aproximaciones WKB (válidas lejos de $x_c$), se obtienen las célebres \textbf{Fórmulas de Conexión de WKB}.
+
+Para un punto de retorno en $x = x_c$ con una pendiente positiva del potencial ($V(x) > E$ para $x > x_c$):
+\begin{equation}
+    \text{Región Prohibida ($x > x_c$):} \quad \frac{C}{2\sqrt{|p(x)|}} \exp\left( -\frac{1}{\hbar}\int_{x_c}^x |p(x')|\text{d}x' \right)
+\end{equation}
+Se conecta de manera única con la solución oscilatoria:
+\begin{equation}
+    \text{Región Permitida ($x < x_c$):} \quad \frac{C}{\sqrt{p(x)}} \sin\left( \frac{1}{\hbar}\int_x^{x_c} p(x')\text{d}x' + \frac{\pi}{4} \right)
+\end{equation}
+
+El desfase de $\pi/4$ representa el efecto físico de penetración de la barrera por parte del pozo de potencial con pendiente suave.
+
+\subsection{Condición de Cuantización de Bohr-Sommerfeld}
+Para una partícula confinada en un pozo de potencial con dos puntos de retorno clasicos $x_1$ y $x_2$ ($x_1 < x_2$), la consistencia física de las funciones de conexión en ambos extremos requiere que la fase acumulada a lo largo de un viaje de ida y vuelta esté cuantizada.
+
+La regla general de cuantización semiclásica es:
+
+\formulabox{
+    $$\int_{x_1}^{x_2} p(x) \, \text{d}x = \left( n + \frac{\gamma}{4} \right) \pi \hbar, \quad n = 0, 1, 2, \dots$$
+}
+
+Donde el valor de $\gamma$ (índice de Maslov o corrección de fase) depende de la rigidez de las paredes del pozo:
+\begin{itemize}
+    \item \textbf{Ambas paredes suaves} (potencial continuo con pendiente finita en $x_1$ y $x_2$): Cada pared aporta un desfase de $\pi/4$. Así, $\gamma/4 = 1/2$:
+    \begin{equation}
+        \int_{x_1}^{x_2} p(x) \, \text{d}x = \left( n + \frac{1}{2} \right) \pi \hbar, \quad n = 0, 1, 2, \dots
+    \end{equation}
+    \item \textbf{Una pared infinitamente rígida y una pared suave} (por ejemplo, un pozo que termina abruptamente en $x_1$ tal que $V(x_1) = \infty$): La pared rígida exige $\psi(x_1) = 0$, aportando un desfase de $\pi/2$. Así, $\gamma/4 = 3/4$:
+    \begin{equation}
+        \int_{x_1}^{x_2} p(x) \, \text{d}x = \left( n + \frac{3}{4} \right) \pi \hbar, \quad n = 0, 1, 2, \dots
+    \end{equation}
+    \item \textbf{Ambas paredes infinitamente rígidas} (como el pozo de potencial infinito tradicional de ancho $L$): Cada pared rígida aporta un desfase de $\pi/2$. Así, $\gamma/4 = 1$:
+    \begin{equation}
+        \int_{x_1}^{x_2} p(x) \, \text{d}x = (n + 1) \pi \hbar = n' \pi \hbar, \quad n' = 1, 2, \dots
+    \end{equation}
+\end{itemize}
+
+\subsection{Penetración de Barrera y Coeficiente de Transmisión}
+Para una partícula de energía $E$ incidiendo sobre una barrera de potencial continua $V(x) > E$ entre los límites $x_1$ y $x_2$, la amplitud de la función de onda se atenúa de forma exponencial dentro de la barrera.
+
+La probabilidad de transmisión o **coeficiente de transmisión WKB** ($T$) viene dado por la fórmula de Gamow:
+
+\formulabox{
+    $$T \approx e^{-2\Gamma}$$
+    $$\text{donde} \quad \Gamma = \frac{1}{\hbar} \int_{x_1}^{x_2} |p(x)| \, \text{d}x = \frac{1}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, \text{d}x$$
+}
+
+Esta fórmula asume una atenuación fuerte ($\Gamma \gg 1$), lo cual es consistente con el límite de validez del método.
+
+\newpage
+
+% =============================================================================
+\section{Ejemplos de Uso Resueltos al Detalle}
+% =============================================================================
+
+\subsection{Ejemplo Variacional 1: Átomo de Helio}
+El Hamiltoniano del átomo de Helio (núcleo de carga $Z=2$ con dos electrones, despreciando efectos relativistas y spin-órbita, en unidades atómicas donde $\hbar = m = e = 1$) es:
+\begin{equation}
+    \ham = \left( -\frac{1}{2}\nabla_1^2 - \frac{Z}{r_1} \right) + \left( -\frac{1}{2}\nabla_2^2 - \frac{Z}{r_2} \right) + \frac{1}{r_{12}} = \ham_1 + \ham_2 + \frac{1}{r_{12}}
+\end{equation}
+Donde $r_{12} = |\vec{r}_1 - \vec{r}_2|$ representa la repulsión mutua entre los electrones.
+
+\subsubsection{Función de Prueba Variacional}
+Proponemos una función de prueba basada en el apantallamiento de la carga nuclear: cada electrón ve una \textbf{carga efectiva nuclear} $Z'$ (nuestro parámetro variacional) en lugar de la carga real $Z=2$. La función de prueba espacial del estado fundamental es el producto de dos orbitales de tipo hidrógeno $1s$:
+\begin{equation}
+    \Phi(\vec{r}_1, \vec{r}_2) = \psi_{1s}(\vec{r}_1) \psi_{1s}(\vec{r}_2) = \left( \frac{Z'^3}{\pi} \right) e^{-Z'(r_1 + r_2)}
+\end{equation}
+Puesto que los orbitales individuales están normalizados, la función total está normalizada: $\bracket{\Phi}{\Phi} = 1$.
+
+\subsubsection{Cálculo de los Valores Esperados}
+Reescribimos el Hamiltoniano completo de forma conveniente en términos de un Hamiltoniano hidrogenoide con carga $Z'$ para poder aprovechar los valores esperados conocidos:
+\begin{equation}
+    \ham = \left( -\frac{1}{2}\nabla_1^2 - \frac{Z'}{r_1} \right) + \left( -\frac{1}{2}\nabla_2^2 - \frac{Z'}{r_2} \right) + (Z' - Z)\left( \frac{1}{r_1} + \frac{1}{r_2} \right) + \frac{1}{r_{12}}
+\end{equation}
+
+Por la teoría de átomos hidrogenoides con carga $Z'$:
+\begin{itemize}
+    \item La energía del estado fundamental de un electrón es $-Z'^2/2$. Para dos electrones independientes:
+    \begin{equation}
+        \expectation{\Phi}{\left( -\frac{1}{2}\nabla_1^2 - \frac{Z'}{r_1} \right) + \left( -\frac{1}{2}\nabla_2^2 - \frac{Z'}{r_2} \right)}{\Phi} = 2 \left( -\frac{1}{2}Z'^2 \right) = -Z'^2
+    \end{equation}
+    \item El valor esperado de $1/r$ para un estado $1s$ con carga $Z'$ es $\langle 1/r \rangle = Z'$. Por tanto:
+    \begin{equation}
+        \expectation{\Phi}{(Z' - Z)\left( \frac{1}{r_1} + \frac{1}{r_2} \right)}{\Phi} = 2(Z' - Z)Z' = 2Z'^2 - 2ZZ'
+    \end{equation}
+    \item La integral de repulsión interelectrónica se calcula en coordenadas esféricas mediante la expansión en armónicos esféricos de $1/r_{12}$ (Zettili, cap. 8):
+    \begin{equation}
+        \expectation{\Phi}{\frac{1}{r_{12}}}{\Phi} = \int \frac{|\Phi(\vec{r}_1, \vec{r}_2)|^2}{r_{12}} \text{d}^3r_1 \text{d}^3r_2 = \frac{5}{8}Z'
+    \end{equation}
+\end{itemize}
+
+Sumando todas las contribuciones obtenemos la energía variacional total en función de $Z'$:
+\begin{equation}
+    E(Z') = -Z'^2 + 2Z'^2 - 2ZZ' + \frac{5}{8}Z' = Z'^2 - \left( 2Z - \frac{5}{8} \right)Z'
+\end{equation}
+
+Sustituyendo el valor físico del helio ($Z=2$):
+\begin{equation}
+    E(Z') = Z'^2 - \frac{27}{8}Z'
+\end{equation}
+
+\subsubsection{Minimización Energética}
+Derivamos respecto a $Z'$ e igualamos a cero para encontrar el mínimo:
+\begin{equation}
+    \frac{\text{d}E}{\text{d}Z'} = 2Z' - \frac{27}{8} = 0 \implies Z'_0 = \frac{27}{16} = 1.6875
+\end{equation}
+
+La carga nuclear efectiva $Z'_0 = 1.6875$ es menor que la carga real $Z=2$, lo cual tiene un sentido físico perfecto: refleja el apantallamiento de la carga del núcleo que realiza cada electrón sobre el otro.
+
+Sustituyendo $Z'_0$ en la expresión de la energía:
+\begin{equation}
+    E_{\text{mín}} = E(Z'_0) = \left( \frac{27}{16} \right)^2 - \frac{27}{8}\left( \frac{27}{16} \right) = -\left( \frac{27}{16} \right)^2 = -\frac{729}{256} \approx -2.8477 \text{ u.a.}
+\end{equation}
+
+Multiplicando por la constante de conversión a electronvoltios ($1 \text{ u.a.} = 27.21 \text{ eV}$):
+\begin{equation}
+    E_{\text{mín}} \approx -2.8477 \times 27.21 \text{ eV} \approx -77.49 \text{ eV}
+\end{equation}
+
+\textbf{Comparación con otros métodos:}
+\begin{itemize}
+    \item \textit{Despreciando la interacción interelectrónica:} $E = -8 \text{ u.a.} = -108.8 \text{ eV}$ (error del 38\%).
+    \item \textit{Teoría de Perturbaciones de primer orden:} $E = -108.8 \text{ eV} + 34.0 \text{ eV} = -74.8 \text{ eV}$ (error del 5.3\%).
+    \item \textit{Método Variacional (este cálculo):} $E \approx -77.5 \text{ eV}$ (error de sólo el 1.9\% respecto al valor experimental de $-79.0 \text{ eV}$).
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\subsection{Ejemplo Variacional 2: Oscilador Armónico Unidimensional}
+El Hamiltoniano es:
+\begin{equation}
+    \ham = -\frac{\hbar^2}{2m}\frac{\text{d}^2}{\text{d}x^2} + \frac{1}{2}m\omega^2 x^2
+\end{equation}
+
+\subsubsection{Función de Prueba Gaussiana}
+Proponemos una función de prueba gaussiana con parámetro variacional $\alpha > 0$:
+\begin{equation}
+    \Phi(x) = e^{-\alpha x^2}
+\end{equation}
+
+La norma de la función de prueba es:
+\begin{equation}
+    \bracket{\Phi}{\Phi} = \int_{-\infty}^{\infty} e^{-2\alpha x^2} \dx = \sqrt{\frac{\pi}{2\alpha}}
+\end{equation}
+
+\subsubsection{Valor Esperado del Hamiltoniano}
+El valor esperado de la energía cinética es:
+\begin{equation}
+    \expectation{\Phi}{\pt}{\Phi} = -\frac{\hbar^2}{2m} \int_{-\infty}^{\infty} e^{-\alpha x^2} \left( \frac{\text{d}^2 e^{-\alpha x^2}}{\text{d}x^2} \right) \dx = -\frac{\hbar^2}{2m} \int_{-\infty}^{\infty} e^{-\alpha x^2} \left( 4\alpha^2 x^2 - 2\alpha \right) e^{-\alpha x^2} \dx
+\end{equation}
+Utilizando las integrales gaussianas estándar ($\int e^{-2\alpha x^2}\dx = \sqrt{\pi/(2\alpha)}$ y $\int x^2 e^{-2\alpha x^2}\dx = \frac{1}{4\alpha}\sqrt{\pi/(2\alpha)}$):
+\begin{equation}
+    \expectation{\Phi}{\pt}{\Phi} = -\frac{\hbar^2}{2m} \left( 4\alpha^2 \frac{1}{4\alpha} - 2\alpha \right) \sqrt{\frac{\pi}{2\alpha}} = \frac{\hbar^2 \alpha}{2m} \bracket{\Phi}{\Phi}
+\end{equation}
+
+El valor esperado del potencial es:
+\begin{equation}
+    \expectation{\Phi}{\pv}{\Phi} = \frac{1}{2}m\omega^2 \int_{-\infty}^{\infty} x^2 e^{-2\alpha x^2} \dx = \frac{1}{2}m\omega^2 \left( \frac{1}{4\alpha} \sqrt{\frac{\pi}{2\alpha}} \right) = \frac{m\omega^2}{8\alpha} \bracket{\Phi}{\Phi}
+\end{equation}
+
+La energía variacional es:
+\begin{equation}
+    E(\alpha) = \frac{\expectation{\Phi}{\pt}{\Phi} + \expectation{\Phi}{\pv}{\Phi}}{\bracket{\Phi}{\Phi}} = \frac{\hbar^2 \alpha}{2m} + \frac{m\omega^2}{8\alpha}
+\end{equation}
+
+\subsubsection{Minimización}
+\begin{equation}
+    \frac{\text{d}E}{\text{d} \alpha} = \frac{\hbar^2}{2m} - \frac{m\omega^2}{8\alpha^2} = 0 \implies \alpha_0^2 = \frac{m^2\omega^2}{4\hbar^2} \implies \alpha_0 = \frac{m\omega}{2\hbar}
+\end{equation}
+
+Sustituyendo $\alpha_0$ en la energía:
+\begin{equation}
+    E_{\text{mín}} = E(\alpha_0) = \frac{\hbar^2}{2m}\left(\frac{m\omega}{2\hbar}\right) + \frac{m\omega^2}{8} \left(\frac{2\hbar}{m\omega}\right) = \frac{1}{4}\hbar\omega + \frac{1}{4}\hbar\omega = \frac{1}{2}\hbar\omega
+\end{equation}
+
+El valor mínimo variacional es exactamente la energía real del estado fundamental: $E_0 = \frac{1}{2}\hbar\omega$. Esto se debe a que la familia de funciones de prueba elegida (gaussianas) contiene de forma exacta al autoestado real del Hamiltoniano del oscilador armónico.
+
+% -----------------------------------------------------------------------------
+\subsection{Ejemplo WKB 1: Pozo de Potencial Infinito 1D}
+Consideremos una partícula de masa $m$ confinada en un pozo de potencial infinito entre $x = 0$ y $x = L$:
+\begin{equation}
+    V(x) = \begin{cases} 0 & 0 < x < L \\ \infty & \text{en otro caso} \end{cases}
+\end{equation}
+
+\subsubsection{Aplicación de la Cuantización Semiclásica}
+El pozo tiene dos paredes infinitamente rígidas en $x=0$ y $x=L$. Por lo tanto, el desfase de fase en cada extremo es de $\pi/2$. Usamos la cuantización para dos paredes rígidas:
+\begin{equation}
+    \int_{0}^{L} p(x) \, \dx = n' \pi \hbar, \quad n' = 1, 2, 3, \dots
+\end{equation}
+
+Dado que dentro del pozo el potencial es nulo ($V(x)=0$), el momento clásico es constante para una energía $E$ fija:
+\begin{equation}
+    p(x) = \sqrt{2mE} = p
+\end{equation}
+
+Efectuamos la integral trivialmente:
+\begin{equation}
+    \int_{0}^{L} p \, \dx = p L = \sqrt{2mE} L
+\end{equation}
+
+Sustituyendo en la ecuación de cuantización:
+\begin{equation}
+    \sqrt{2mE} L = n' \pi \hbar \implies 2mE L^2 = n'^2 \pi^2 \hbar^2
+\end{equation}
+
+Despejando la energía:
+\begin{equation}
+    E_{n'} = \frac{n'^2 \pi^2 \hbar^2}{2mL^2}, \quad n' = 1, 2, 3, \dots
+\end{equation}
+
+La aproximación semiclásica WKB reproduce de forma **exacta** todos los autovalores de energía del pozo de potencial infinito. Esto es un resultado notable, que se debe a que la acción clásica $S(x)$ varía de manera estrictamente lineal dentro del pozo.
+
+% -----------------------------------------------------------------------------
+\subsection{Ejemplo WKB 2: Coeficiente de Transmisión por Barrera Triangular}
+Analicemos una partícula con energía $E$ incidiendo desde la izquierda sobre una barrera triangular asimétrica:
+\begin{equation}
+    V(x) = \begin{cases} V_0 \left(1 - \frac{x}{a}\right) & 0 < x < a \\ 0 & \text{en otro caso} \end{cases}
+\end{equation}
+Donde $E < V_0$.
+
+\subsubsection{Puntos de Retorno Clásicos}
+Para la energía de la partícula $E$, los puntos de retorno son donde $E = V(x)$:
+\begin{itemize}
+    \item Por la izquierda, la barrera comienza abruptamente en $x_1 = 0$.
+    \item El punto de retorno por la derecha $x_2$ se halla mediante:
+    \begin{equation}
+        E = V_0 \left(1 - \frac{x_2}{a}\right) \implies 1 - \frac{x_2}{a} = \frac{E}{V_0} \implies x_2 = a \left(1 - \frac{E}{V_0}\right)
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Cálculo de la Integral de Atenuación WKB}
+La integral de Gamow $\Gamma$ es:
+\begin{equation}
+    \Gamma = \frac{1}{\hbar} \int_{0}^{x_2} \sqrt{2m(V(x) - E)} \, \dx = \frac{\sqrt{2m}}{\hbar} \int_{0}^{a(1-E/V_0)} \sqrt{V_0\left(1 - \frac{x}{a}\right) - E} \, \dx
+\end{equation}
+
+Hacemos un cambio de variable para simplificar el integrando:
+\begin{equation}
+    u = V_0 \left(1 - \frac{x}{a}\right) - E \implies \text{d}u = -\frac{V_0}{a}\dx \implies \dx = -\frac{a}{V_0}\text{d}u
+\end{equation}
+Determinamos los nuevos límites de integración:
+\begin{itemize}
+    \item Si $x = 0 \implies u = V_0 - E$
+    \item Si $x = x_2 = a(1 - E/V_0) \implies u = 0$
+\end{itemize}
+
+Reescribiendo la integral:
+\begin{equation}
+    \Gamma = \frac{\sqrt{2m}}{\hbar} \int_{V_0 - E}^{0} \sqrt{u} \left(-\frac{a}{V_0}\text{d}u\right) = \frac{a\sqrt{2m}}{\hbar V_0} \int_{0}^{V_0-E} u^{1/2} \text{d}u
+\end{equation}
+\begin{equation}
+    \Gamma = \frac{a\sqrt{2m}}{\hbar V_0} \left[ \frac{2}{3} u^{3/2} \right]_{0}^{V_0-E} = \frac{2 a \sqrt{2m}}{3 \hbar V_0} (V_0 - E)^{3/2}
+\end{equation}
+
+\subsubsection{Coeficiente de Transmisión Final}
+El coeficiente de transmisión semiclásico es:
+\begin{equation}
+    T \approx \exp(-2\Gamma) = \exp\left( -\frac{4 a \sqrt{2m}}{3 \hbar V_0} (V_0 - E)^{3/2} \right)
+\end{equation}
+
+Este resultado predice cuantitativamente cómo la probabilidad de transmisión decae de manera exponencial con el ancho de la barrera $a$, con la raíz de la masa $m$, y de manera no lineal frente a la diferencia de energías $V_0 - E$.
+
+% -----------------------------------------------------------------------------
+\subsection{Ejemplo WKB 3: Estado Fundamental en un Potencial Lineal 3D (Zettili, Ejercicio 9.6)}
+Consideremos una partícula de masa $m$ que se mueve en un potencial tridimensional esféricamente simétrico:
+\begin{equation}
+    V(r) = k r
+\end{equation}
+Donde $k > 0$ es una constante con dimensiones de fuerza. Nos proponemos estimar la energía del estado fundamental empleando el método WKB.
+
+\subsubsection{Reducción a un Problema Unidimensional Equivalente}
+Para un potencial esféricamente simétrico, la ecuación de Schrödinger radial se reduce a una ecuación unidimensional efectiva para la función de onda radial modificada $u(r) = r R(r)$, dada por:
+\begin{equation}
+    -\frac{\hbar^2}{2m} \frac{\text{d}^2 u}{\text{d}r^2} + V_{\text{eff}}(r) u(r) = E u(r)
+\end{equation}
+Donde el potencial efectivo es:
+\begin{equation}
+    V_{\text{eff}}(r) = V(r) + \frac{\hbar^2 l(l+1)}{2m r^2}
+\end{equation}
+Bajo las condiciones de contorno $u(0) = 0$ (debido a la regularidad de la función de onda en el origen) y $u(r) \to 0$ cuando $r \to \infty$.
+
+Dado que nos interesa estimar el \textbf{estado fundamental}, el momento angular orbital asociado es nulo ($l = 0$). Así, el potencial efectivo se reduce simplemente al potencial físico lineal:
+\begin{equation}
+    V_{\text{eff}}(r) = k r, \quad \text{para } r \ge 0
+\end{equation}
+Este problema es matemáticamente equivalente a una partícula moviéndose en una dimensión ($r > 0$) con un potencial lineal y confinada por una pared infinitamente rígida en el origen ($r = 0$), que impone la condición de contorno de nodo rígido $u(0) = 0$.
+
+\subsubsection{Puntos de Retorno Clásicos y Condiciones de Contorno}
+Para una energía total $E$, el movimiento clásico está restringido a la región $0 \le r \le r_0$. Identificamos los dos puntos de retorno del sistema:
+\begin{itemize}
+    \item \textbf{Origen ($r_1 = 0$):} Funciona como una pared infinitamente rígida debido a la condición de contorno física $u(0) = 0$ (es decir, el potencial es efectivamente infinito para $r < 0$).
+    \item \textbf{Extremo de giro clásico ($r_2 = r_0$):} Se define por la condición $E = V(r_0)$, lo que da:
+    \begin{equation}
+        k r_0 = E \implies r_0 = \frac{E}{k}
+    \end{equation}
+    Este es un punto de retorno suave ordinario, donde el potencial tiene una pendiente finita.
+\end{itemize}
+
+\subsubsection{Condición de Cuantización Semiclásica}
+De acuerdo con las reglas de cuantización de Bohr-Sommerfeld expuestas en la Sección 2.4, un pozo de potencial con una pared infinitamente rígida en un extremo y una pared suave en el otro posee un índice de Maslov corregido de $\gamma/4 = 3/4$. Por lo tanto, la regla de cuantización semiclásica es:
+\begin{equation}
+    \int_{0}^{r_0} p(r) \, \text{d}r = \left( n + \frac{3}{4} \right) \pi \hbar, \quad n = 0, 1, 2, \dots
+\end{equation}
+Para el estado fundamental, establecemos $n = 0$, de modo que:
+\begin{equation}
+    \int_{0}^{E/k} p(r) \, \text{d}r = \frac{3}{4} \pi \hbar
+\end{equation}
+
+\subsubsection{Cálculo de la Integral de Fase}
+El impulso clásico local de la partícula en la región permitida es:
+\begin{equation}
+    p(r) = \sqrt{2m(E - kr)}
+\end{equation}
+Efectuamos la integral de fase:
+\begin{equation}
+    I = \int_{0}^{E/k} \sqrt{2m(E - kr)} \, \text{d}r = \sqrt{2m} \int_{0}^{E/k} (E - kr)^{1/2} \, \text{d}r
+\end{equation}
+Introduciendo el cambio de variable $y = E - kr \implies \text{d}y = -k \, \text{d}r \implies \text{d}r = -\frac{\text{d}y}{k}$, con los límites de integración correspondientes $r = 0 \implies y = E$ y $r = E/k \implies y = 0$:
+\begin{equation}
+    I = \frac{\sqrt{2m}}{k} \int_{0}^{E} y^{1/2} \, \text{d}y = \frac{\sqrt{2m}}{k} \left[ \frac{2}{3} y^{3/2} \right]_{0}^{E} = \frac{2}{3} \frac{\sqrt{2m}}{k} E^{3/2}
+\end{equation}
+
+\subsubsection{Estimación de la Energía del Estado Fundamental}
+Sustituyendo el resultado de la integral de fase en la condición de cuantización:
+\begin{equation}
+    \frac{2}{3} \frac{\sqrt{2m}}{k} E^{3/2} = \frac{3}{4} \pi \hbar
+\end{equation}
+Despejamos $E^{3/2}$:
+\begin{equation}
+    E^{3/2} = \frac{3}{4} \cdot \frac{3}{2} \frac{k}{\sqrt{2m}} \pi \hbar = \frac{9}{8} \pi \hbar \frac{k}{\sqrt{2m}}
+\end{equation}
+Elevando al exponente $2/3$, obtenemos la energía estimada por WKB para el estado fundamental ($E_0$):
+\begin{equation}
+    E_0^{\text{WKB}} = \left( \frac{9}{8} \pi \hbar \frac{k}{\sqrt{2m}} \right)^{2/3} = \left( \frac{81 \pi^2 \hbar^2 k^2}{128 m} \right)^{1/3} \approx 1.8416 \left( \frac{\hbar^2 k^2}{m} \right)^{1/3}
+\end{equation}
+
+\subsubsection{Comparación con la Solución Analítica Exacta}
+Para contextualizar la excelente precisión del método semiclásico, comparemos este resultado con la solución analítica exacta de la ecuación de Schrödinger. Reduciendo la ecuación de Schrödinger radial con el cambio de variable adimensional:
+\begin{equation}
+    z = \left( \frac{2mk}{\hbar^2} \right)^{1/3} \left( r - \frac{E}{k} \right)
+\end{equation}
+La ecuación para $u(r)$ se transforma en la ecuación diferencial de Airy:
+\begin{equation}
+    \frac{\text{d}^2 u}{\text{d}z^2} - z u = 0
+\end{equation}
+Cuya solución general acotada físicamente cuando $r \to \infty$ es proporcional a la función de Airy de primera clase:
+\begin{equation}
+    u(r) = C \, \text{Ai}\left( \left( \frac{2mk}{\hbar^2} \right)^{1/3} \left( r - \frac{E}{k} \right) \right)
+\end{equation}
+La condición de contorno rígida en el origen, $u(0) = 0$, exige que:
+\begin{equation}
+    \text{Ai}\left( -\left( \frac{2mk}{\hbar^2} \right)^{1/3} \frac{E}{k} \right) = 0
+\end{equation}
+Por ende, el argumento debe ser igual a uno de los ceros negativos de la función de Airy, $a_s$ (para $s = 1, 2, 3, \dots$). El estado fundamental está asociado con el primer cero negativo $a_1 \approx -2.3381$. Así:
+\begin{equation}
+    -\left( \frac{2m}{\hbar^2 k^2} \right)^{1/3} E_0 = a_1 \implies E_0^{\text{exacta}} = |a_1| \left( \frac{\hbar^2 k^2}{2m} \right)^{1/3} \approx 2.3381 \cdot 2^{-1/3} \left( \frac{\hbar^2 k^2}{m} \right)^{1/3} \approx 1.8557 \left( \frac{\hbar^2 k^2}{m} \right)^{1/3}
+\end{equation}
+
+El error relativo porcentual de nuestra estimación semiclásica es:
+\begin{equation}
+    \delta (\%) = \frac{|E_0^{\text{WKB}} - E_0^{\text{exacta}}|}{E_0^{\text{exacta}}} \times 100 = \frac{|1.8416 - 1.8557|}{1.8557} \times 100 \approx 0.76\%
+\end{equation}
+Este bajísimo margen de error (inferior al $1\%$) pone de manifiesto la asombrosa efectividad de la aproximación WKB y la idoneidad de la regla de cuantización semiclásica aplicada para el caso de una pared infinitamente rígida y una pared de pendiente suave.
+
+\newpage
+
+% =============================================================================
+\section{Formulario y Referencia Rápida}
+% =============================================================================
+
+A continuación, se recopilan las ecuaciones fundamentales de ambos métodos de aproximación en un cuadro de referencia sintético de alta densidad para su consulta inmediata durante la resolución de ejercicios.
+
+\begin{table}[h]
+\centering
+\caption{Formulario Resumido --- Método Variacional y WKB}
+\vspace{0.3cm}
+\begin{tabular}{p{5.5cm} p{10cm}}
+\toprule
+\textbf{Método / Cantidad} & \textbf{Ecuación Matemática y Condiciones} \\
+\midrule
+\textbf{Principio Variacional} & $E(\Phi) = \frac{\expectation{\Phi}{\ham}{\Phi}}{\bracket{\Phi}{\Phi}} \ge E_0$ \\[0.25cm]
+\textbf{Función de prueba parametrizada} & $E(\alpha_1, \alpha_2, \dots) = \frac{\expectation{\Phi(\alpha_1, \dots)}{\ham}{\Phi(\alpha_1, \dots)}}{\bracket{\Phi(\alpha_1, \dots)}{\Phi(\alpha_1, \dots)}}$ \\[0.25cm]
+\textbf{Condición de Minimización} & $\frac{\partial E}{\partial \alpha_i} = 0 \quad \forall \, i$ \\[0.25cm]
+\textbf{Rayleigh-Ritz (Combinación lineal)} & $\det(H_{ij} - E S_{ij}) = 0 \quad \text{donde } H_{ij} = \expectation{\phi_i}{\ham}{\phi_j}, \ S_{ij} = \bracket{\phi_i}{\phi_j}$ \\[0.25cm]
+\midrule
+\textbf{Momento Semiclásico local} & $p(x) = \sqrt{2m(E - V(x))}$ (para $E > V(x)$) \\[0.2cm]
+\textbf{Momento WKB en región prohibida} & $|p(x)| = \sqrt{2m(V(x) - E)}$ (para $E < V(x)$) \\[0.25cm]
+\textbf{Función de onda WKB ($E > V$)} & $\psi(x) = \frac{A}{\sqrt{p(x)}} \sin\left( \frac{1}{\hbar}\int^x p(x')\dx' + \phi \right)$ \\[0.25cm]
+\textbf{Función de onda WKB ($E < V$)} & $\psi(x) = \frac{D_-}{\sqrt{|p(x)|}}\exp\left( -\frac{1}{\hbar}\int^x |p(x')|\dx' \right) + \frac{D_+}{\sqrt{|p(x)|}}\exp\left( \frac{1}{\hbar}\int^x |p(x')|\dx' \right)$ \\[0.25cm]
+\textbf{Criterio de Validez WKB} & $\left|\frac{\text{d}\lambda}{\dx}\right| = m \hbar \left| \frac{\text{d}V/\dx}{p^3} \right| \ll 1$ \\[0.25cm]
+\textbf{Bohr-Sommerfeld (2 paredes suaves)} & $\int_{x_1}^{x_2} p(x) \, \dx = \left(n + \frac{1}{2}\right) \pi \hbar, \quad n = 0, 1, 2, \dots$ \\[0.25cm]
+\textbf{Bohr-Sommerfeld (1 rígida, 1 suave)} & $\int_{x_1}^{x_2} p(x) \, \dx = \left(n + \frac{3}{4}\right) \pi \hbar, \quad n = 0, 1, 2, \dots$ \\[0.25cm]
+\textbf{Bohr-Sommerfeld (2 rígidas)} & $\int_{x_1}^{x_2} p(x) \, \dx = (n + 1) \pi \hbar = n' \pi \hbar, \quad n' = 1, 2, \dots$ \\[0.25cm]
+\textbf{Túnel cuántico Gamow ($T$)} & $T \approx e^{-2\Gamma} \quad \text{con} \quad \Gamma = \frac{1}{\hbar} \int_{x_1}^{x_2} \sqrt{2m(V(x) - E)} \, \dx$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+% =============================================================================
+\section{Síntesis y Comparativa de Métodos}
+% =============================================================================
+
+Para concluir, se realiza una síntesis conceptual comparando la naturaleza, el ámbito de aplicación, las ventajas, las limitaciones y el significado físico de ambos métodos matemáticos de aproximación.
+
+\subsection{Tabla Comparativa: Método Variacional vs. WKB}
+
+\begin{table}[h]
+\centering
+\caption{Síntesis Comparativa de Métodos de Aproximación}
+\vspace{0.3cm}
+\small
+\begin{tabular}{p{3.2cm} p{6cm} p{6cm}}
+\toprule
+\textbf{Característica} & \textbf{Método Variacional} & \textbf{Aproximación WKB} \\
+\midrule
+\textbf{Naturaleza teórica} & Basado en principios algebraicos y optimización de parámetros. & Basado en el límite semiclásico ($\hbar \to 0$) y la fase clásica del Hamilton-Jacobi. \\
+\addlinespace
+\textbf{Nivel de Energía} & Prediseñado para el \textbf{estado fundamental} ($E_0$). Complicado para excitados. & Diseñado para \textbf{estados altamente excitados} ($n \gg 1$), aunque a veces es exacto para $n=0$. \\
+\addlinespace
+\textbf{Dimensión Espacial} & Fácilmente aplicable a problemas en 1D, 2D, 3D y sistemas de muchas partículas. & Estrictamente restringido a sistemas \textbf{1D} (o radiales 3D mediante la corrección de Langer). \\
+\addlinespace
+\textbf{Dirección del error} & Proporciona un error de tipo \textbf{unidireccional}: la energía calculada siempre es una cota superior ($E_{\text{calc}} \ge E_{\text{exacta}}$). & El error es de tipo \textbf{asintótico} semiclásico; puede subestimar o sobreestimar las energías. \\
+\addlinespace
+\textbf{Dependencia del Potencial} & No importa cuán abrupto o complejo sea el potencial $V(x)$, siempre es aplicable. & Requiere que el potencial varíe de forma muy suave ($\text{d}\lambda/\dx \ll 1$). Falla cerca de turning points. \\
+\addlinespace
+\textbf{Ámbito preferente} & Átomos multielectrónicos (Helio), enlaces químicos, estados ligados de pozos arbitrarios. & Pozos de potencial continuos generales, efecto túnel, emisión de campo, desintegración alfa. \\
+\addlinespace
+\textbf{Precisión del estado} & La función de onda es cualitativamente aproximada, pero la energía es muy precisa. & La función de onda diverge en los turning points, requiriendo empalmes matemáticos complejos. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conclusiones Epistemológicas}
+\begin{itemize}
+    \item \textbf{El Método Variacional} representa un enfoque matemático \textit{global} o \textit{integral}. Su fuerza radica en que las integrales espaciales promedian los errores de la función de prueba, lo que resulta en una precisión del autovalor de la energía de segundo orden ($O(\delta^2)$) frente a desviaciones de primer orden ($O(\delta)$) de la función de prueba propuesta. Su mayor limitación es que la calidad de la respuesta final depende drásticamente de la intuición del físico al proponer la forma funcional inicial de $\Phi$.
+    \item \textbf{La Aproximación WKB} encarna el puente entre la \textit{física cuántica} y la \textit{física clásica}. Al reformular la función de onda cuántica en términos de la acción clásica de Hamilton-Jacobi, permite interpretar los fenómenos cuánticos (como la fase y la penetración de barreras) directamente a través del movimiento de una trayectoria clásica local. Su precisión asintótica mejora a medida que el número cuántico principal $n$ aumenta, convirtiéndose en el método predilecto para el estudio cuántico en el régimen de altas energías o en sistemas semiclásicos.
+\end{itemize}
+
+\end{document}

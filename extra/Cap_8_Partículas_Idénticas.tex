@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+\geometry{top=3cm,bottom=3cm,left=2.5cm,right=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Cap. 8 --- Partículas Idénticas --- Mecánica Cuántica}
+\lfoot{Departamento de Física}
+\rfoot{Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+\definecolor{lightgray}{gray}{0.95}
+\definecolor{formula_bg}{gray}{0.92}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,      
+    urlcolor=darkblue,
+    citecolor=darkblue,
+}
+
+% Macros de notación de Dirac y operadores
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\bracket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\expectation}[3]{\langle #1 | #2 | #3 \rangle}
+\newcommand{\op}[1]{\hat{#1}}
+\newcommand{\ham}{\op{H}}
+\newcommand{\perm}{\op{P}}
+
+% Caja para fórmulas destacadas
+\newcommand{\formulabox}[1]{
+    \begin{center}
+    \colorbox{formula_bg}{
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{
+            \vspace{0.25cm}
+            \centering #1
+            \vspace{0.25cm}
+        }
+    }
+    \end{center}
+}
+
+\title{\textbf{Partículas Idénticas en Mecánica Cuántica (Capítulo 8 de Zettili)}\\
+\large Resumen, Formulario, Ejemplos de Uso y Síntesis}
+\author{\textbf{Departamento de Física} --- Quantum Mechanics Study Repository}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento presenta un estudio exhaustivo del Capítulo 8 del texto de \textit{Nouredine Zettili (Quantum Mechanics: Concepts and Applications)} sobre \textbf{Partículas Idénticas}. Se abordan los fundamentos teóricos del principio de permutación, la simetrización de funciones de onda, la distinción entre bosones y fermiones, el principio de exclusión de Pauli, y sus aplicaciones a átomos de dos electrones (helio), la tabla periódica y la química molecular. Incluye un formulario de referencia rápida, ejemplos clásicos resueltos paso a paso, y una síntesis comparativa de los conceptos fundamentales.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Fundamentos Teóricos de Partículas Idénticas}
+% =============================================================================
+
+En mecánica cuántica, las partículas idénticas son aquellas que poseen exactamente las mismas propiedades intrínsecas (masa, carga, espín, etc.). Esta identidad conduce a efectos cuánticos fundamentales que no tienen análogo en la mecánica clásica: la indistinguibilidad absoluta de las partículas.
+
+\subsection{El Principio de Permutación}
+Consideremos un sistema de dos partículas idénticas. Definimos el \textbf{operador de permutación} $\perm_{12}$ que intercambia las posiciones (y todos los grados de libertad) de las partículas 1 y 2:
+\begin{equation}
+    \perm_{12} \Psi(\vec{r}_1, \vec{r}_2) = \Psi(\vec{r}_2, \vec{r}_1)
+\end{equation}
+
+Aplicando el operador dos veces, recuperamos la función original:
+\begin{equation}
+    \perm_{12}^2 \Psi = \perm_{12} \Psi(\vec{r}_2, \vec{r}_1) = \Psi(\vec{r}_1, \vec{r}_2) = \Psi \implies \perm_{12}^2 = \hat{I}
+\end{equation}
+
+Los autovalores $\lambda$ del operador de permutación deben satisfacer $\lambda^2 = 1$, por lo que $\lambda = \pm 1$:
+\begin{itemize}
+    \item $\lambda = +1$: Función de onda \textbf{simétrica} bajo intercambio: $\perm_{12}\Psi_S = +\Psi_S$
+    \item $\lambda = -1$: Función de onda \textbf{antisimétrica} bajo intercambio: $\perm_{12}\Psi_A = -\Psi_A$
+\end{itemize}
+
+\subsection{Conexión Espín-Estadística}
+El teorema espín-estadística establece una relación fundamental entre el espín de una partícula y la simetría de su función de onda:
+
+\formulabox{
+    \begin{itemize}
+        \item \textbf{Bosones} (espín entero $s = 0, 1, 2, \dots$): Función de onda \textbf{simétrica}
+        \item \textbf{Fermiones} (espín semientero $s = 1/2, 3/2, \dots$): Función de onda \textbf{antisimétrica}
+    \end{itemize}
+}
+
+\textbf{Ejemplos:}
+\begin{itemize}
+    \item Electrones, protones, neutrones, quarks: $s = 1/2$ → \textbf{fermiones}
+    \item Fotones, piones, bosones W y Z: espín entero → \textbf{bosones}
+\end{itemize}
+
+\subsection{El Principio de Exclusión de Pauli}
+Para fermiones (como los electrones), el principio de exclusión de Pauli establece que \textbf{no es posible que dos fermiones idénticos se encuentren en el mismo estado cuántico completo}.
+
+De manera equivalente, si dos fermiones están en el mismo estado cuántico individual, la función de onda total debe ser antisimétrica. Si el estado espacial es simétrico, la parte de espín debe ser antisimétrica (y viceversa).
+
+\subsection{Funciones de Onda para Dos Partículas}
+Para un sistema de dos partículas no interaccionantes con Hamiltoniano $\ham = \ham_1 + \ham_2$, los autoestados del sistema sin antisimetrizar son productos simples:
+\begin{equation}
+    \Psi_{nm}(\vec{r}_1, \vec{r}_2) = \psi_n(\vec{r}_1) \psi_m(\vec{r}_2)
+\end{equation}
+
+Para construir funciones de onda con simetría definida:
+
+\textbf{Para bosones (simétricas):}
+\begin{equation}
+    \Psi_S^{nm} = \frac{1}{\sqrt{2}} \left[ \psi_n(\vec{r}_1)\psi_m(\vec{r}_2) + \psi_m(\vec{r}_1)\psi_n(\vec{r}_2) \right]
+\end{equation}
+
+\textbf{Para fermiones (antisimétricas):}
+\begin{equation}
+    \Psi_A^{nm} = \frac{1}{\sqrt{2}} \left[ \psi_n(\vec{r}_1)\psi_m(\vec{r}_2) - \psi_m(\vec{r}_1)\psi_n(\vec{r}_2) \right]
+\end{equation}
+
+Para $N$ fermiones, la función de onda espacial antisimétrica se construye mediante el \textbf{determinante de Slater}:
+
+\formulabox{
+    $$\Psi_A = \frac{1}{\sqrt{N!}} \det \begin{pmatrix} \psi_1(\vec{r}_1) & \psi_1(\vec{r}_2) & \cdots & \psi_1(\vec{r}_N) \\ \psi_2(\vec{r}_1) & \psi_2(\vec{r}_2) & \cdots & \psi_2(\vec{r}_N) \\ \vdots & \vdots & \ddots & \vdots \\ \psi_N(\vec{r}_1) & \psi_N(\vec{r}_2) & \cdots & \psi_N(\vec{r}_N) \end{pmatrix}$$
+}
+
+\newpage
+
+% =============================================================================
+\section{Sistemas de Partículas Idénticas}
+% =============================================================================
+
+\subsection{Pozo Infinito con Dos Partículas}
+Consideremos dos partículas idénticas en un pozo infinito 1D de longitud $L$. Los estados individuales son $\psi_n(x) = \sqrt{2/L} \sin(n\pi x/L)$ con energía $E_n = n^2 \pi^2 \hbar^2 / (2mL^2)$.
+
+Para dos partículas con espines $s$:
+
+\textbf{Bosones ($s = 0, 1, 2, \dots$):}
+La función de onda total es simétrica:
+\begin{equation}
+    \Psi_S(x_1, x_2) = \frac{1}{\sqrt{2}} \left[ \psi_n(x_1)\psi_m(x_2) + \psi_m(x_1)\psi_n(x_2) \right]
+\end{equation}
+La energía total es $E_{nm} = E_n + E_m$.
+
+\textbf{Fermiones ($s = 1/2$):}
+La función de onda total debe ser antisimétrica. Si usamos espines simétricos (triplete), el espacio debe ser antisimétrico, y viceversa.
+
+Para el estado fundamental ($n = m = 1$):
+\begin{itemize}
+    \item \textbf{Bosones}: Ambas partículas en $n = 1$. Energía: $E_{11} = 2E_1$.
+    \item \textbf{Fermiones}: No pueden estar ambas en $n = 1$ (exclusión de Pauli). La menor energía es cuando una partícula está en $n = 1$ y la otra en $n = 2$. Energía: $E_{12} = E_1 + E_2 = 5E_1$.
+\end{itemize}
+
+\subsection{Energía de Intercambio}
+Para dos partículas interaccionantes, el valor esperado del potencial de interacción $V(|\vec{r}_1 - \vec{r}_2|)$ para fermiones incluye un término de \textbf{intercambio}:
+
+\formulabox{
+    \begin{equation}
+        E_{\text{int}} = \frac{1}{2}(J \pm K)
+    \end{equation}
+    Donde:
+    \begin{itemize}
+        \item $J = \int |\psi_a(\vec{r}_1)|^2 |\psi_b(\vec{r}_2)|^2 V(|\vec{r}_1 - \vec{r}_2|) \text{d}^3r_1 \text{d}^3r_2$ es la \textbf{integral de Coulomb}
+        \item $K = \int \psi_a^*(\vec{r}_1)\psi_b^*(\vec{r}_2) V(|\vec{r}_1 - \vec{r}_2|) \psi_b(\vec{r}_1)\psi_a(\vec{r}_2) \text{d}^3r_1 \text{d}^3r_2$ es la \textbf{integral de intercambio}
+        \item El signo $+$ es para espines antiparalelos (singlete, antisimétrico en espín)
+        \item El signo $-$ es para espines paralelos (triplete, simétrico en espín)
+    \end{itemize}
+}
+
+La diferencia energética entre los estados de espines paralelos y antiparalelos se denomina \textbf{energía de intercambio}:
+\begin{equation}
+    \Delta E_{\text{intercambio}} = E_{\text{antiparalelos}} - E_{\text{paralelos}} = 2K
+\end{equation}
+
+\newpage
+
+% =============================================================================
+\section{Átomos de Dos Electrones}
+% =============================================================================
+
+\subsection{El Átomo de Helio}
+El Hamiltoniano del átomo de helio (núcleo de carga $Z = 2$) con dos electrones es:
+\begin{equation}
+    \ham = \underbrace{-\frac{\hbar^2}{2m}\nabla_1^2 - \frac{Ze^2}{4\pi\epsilon_0 r_1}}_{\ham_1} + \underbrace{-\frac{\hbar^2}{2m}\nabla_2^2 - \frac{Ze^2}{4\pi\epsilon_0 r_2}}_{\ham_2} + \underbrace{\frac{e^2}{4\pi\epsilon_0 r_{12}}}_{V_{12}}
+\end{equation}
+Donde $r_{12} = |\vec{r}_1 - \vec{r}_2|$ es la distancia interelectrónica.
+
+\subsection{Aproximación de Hartree (sin interacción)}
+Si despreciamos $V_{12}$, cada electrón se comporta como un electrón de hidrógeno con carga nuclear $Z = 2$. Las energías son:
+\begin{equation}
+    E_n = -\frac{Z^2 E_1}{n^2} = -\frac{4 \times 13.6 \text{ eV}}{n^2} = -\frac{54.4 \text{ eV}}{n^2}
+\end{equation}
+
+La energía del estado fundamental (ambos electrones en $1s$) sería:
+\begin{equation}
+    E_{\text{aprox}} = 2 \times (-54.4 \text{ eV}) = -108.8 \text{ eV}
+\end{equation}
+
+El valor experimental es $-79.0$ eV, por lo que esta aproximación es muy pobre (error del 38\%).
+
+\subsection{Teoría de Perturbaciones (con interacción)}
+Tratando $V_{12}$ como perturbación, la corrección de primer orden es:
+\begin{equation}
+    E^{(1)} = \langle 1s 1s | \frac{e^2}{4\pi\epsilon_0 r_{12}} | 1s 1s \rangle = \frac{5}{4} \frac{Ze^2}{4\pi\epsilon_0 a_0} = 34.0 \text{ eV}
+\end{equation}
+
+La energía corregida:
+\begin{equation}
+    E_{\text{pert}} = -108.8 \text{ eV} + 34.0 \text{ eV} = -74.8 \text{ eV}
+\end{equation}
+
+\subsection{Método Variacional (mejor aproximación)}
+Como vimos en la sección anterior, el método variacional con carga efectiva $Z' = 27/16 \approx 1.69$ da:
+\begin{equation}
+    E_{\text{var}} = -2.8477 \text{ u.a.} \approx -77.5 \text{ eV}
+\end{equation}
+
+\textbf{Comparación de métodos:}
+\begin{table}[h]
+\centering
+\caption{Comparación de métodos para el átomo de helio}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Método} & \textbf{Energía (eV)} & \textbf{Error} \\
+\midrule
+Sin interacción & $-108.8$ & $38\%$ \\
+Perturbaciones (1er orden) & $-74.8$ & $5.3\%$ \\
+Variacional & $-77.5$ & $1.9\%$ \\
+Experimental & $-79.0$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+% =============================================================================
+\section{Estado Fundamental y Estados Excitados del Helio}
+% =============================================================================
+
+\subsection{Estado Fundamental: Helio Normal ($1s^2$)}
+Los dos electrones ocupan el orbital $1s$ con espines antiparalelos (singlete):
+
+\formulabox{
+    $$\Psi(1s^2, ^1S_0) = \underbrace{\frac{1}{\sqrt{2}} \left[ \psi_{1s}(\vec{r}_1)\psi_{1s}(\vec{r}_2) - \psi_{1s}(\vec{r}_2)\psi_{1s}(\vec{r}_1) \right]}_{\text{Espacio: antisimétrico}} \times \underbrace{\frac{1}{\sqrt{2}} \left[ |\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle \right]}_{\text{Espín: singlete (antisimétrico)}}$$
+}
+
+En este caso, la parte espacial antisimétrica y el espín singlete (antisimétrico) dan un producto total \textbf{simétrico} bajo intercambio de los dos electrones. Sin embargo, como los electrones son fermiones, la función de onda total debe ser antisimétrica. La clave está en que estamos considerando la simetría espacial respecto al intercambio de posiciones, mientras que el espín singlete proporciona la antisimetría necesaria.
+
+\textbf{Nivel de energía:} $E = -79.0$ eV
+
+\subsection{Primer Estado Excitado: Helio Excitado ($1s2s$)}
+Un electrón está en $1s$ y el otro en $2s$. Hay dos estados posibles según el espín:
+
+\subsubsection{Singlete ($1s2s$, $^1S_0$)}
+\begin{equation}
+    \Psi(1s2s, ^1S_0) = \frac{1}{\sqrt{2}} \left[ \psi_{1s}(1)\psi_{2s}(2) + \psi_{2s}(1)\psi_{1s}(2) \right] \times \frac{1}{\sqrt{2}} \left[ |\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle \right]
+\end{equation}
+
+\textbf{Nivel de energía:} $E \approx -58.4$ eV
+
+\subsubsection{Triplete ($1s2s$, $^3S_1$)}
+\begin{equation}
+    \Psi(1s2s, ^3S_1) = \frac{1}{\sqrt{2}} \left[ \psi_{1s}(1)\psi_{2s}(2) - \psi_{2s}(1)\psi_{1s}(2) \right] \times \frac{1}{\sqrt{2}} \left[ |\uparrow\uparrow\rangle, |\downarrow\downarrow\rangle, \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle) \right]
+\end{equation}
+
+\textbf{Nivel de energía:} $E \approx -59.2$ eV
+
+\subsection{Regla de Hund}
+Para un átomo con múltiples electrones, la configuración de menor energía es aquella que maximiza el espín total. Esto se debe a la \textbf{energía de intercambio}: los electrones con espines paralelos (triplete) tienen menor energía que los antiparalelos (singlete), como se ve en el caso del helio excitado ($E_{\text{triplete}} < E_{\text{singlete}}$).
+
+\newpage
+
+% =============================================================================
+\section{Tabla Periodica desde la Mecánica Cuántica}
+% =============================================================================
+
+El principio de exclusión de Pauli explica la estructura de la tabla periódica de los elementos. Cada elemento químico corresponde a una configuración electrónica diferente.
+
+\subsection{Configuraciones Electrónicas}
+Los electrones de un átomo se distribuyen en orbitales siguiendo:
+\begin{enumerate}
+    \item \textbf{Principio de energía mínima}: Se llenan primero los niveles de menor energía.
+    \item \textbf{Principio de Pauli}: Cada orbital $(n, l, m_l, m_s)$ puede contener como máximo un electrón.
+    \item \textbf{Regla de Hund}: Para un subnivel dado, se maximiza el espín total.
+\end{enumerate}
+
+\subsection{Capacidad de los Subniveles}
+Cada subnivel tiene una capacidad máxima determinada por el número cuántico magnético $m_l$ y el espín $m_s$:
+
+\begin{table}[h]
+\centering
+\caption{Capacidad máxima de cada subnivel}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Subnivel} & \textbf{Valor de $l$} & \textbf{Valores de $m_l$} & \textbf{Máx. electrones} \\
+\midrule
+$s$ & 0 & 0 & 2 \\
+$p$ & 1 & $-1, 0, 1$ & 6 \\
+$d$ & 2 & $-2, -1, 0, 1, 2$ & 10 \\
+$f$ & 3 & $-3, -2, -1, 0, 1, 2, 3$ & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Orden de Llenado de los Subniveles}
+El orden de llenado se determina por la regla de Madelung (o regla $n + l$):
+\begin{equation}
+    1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p < 5s < 4d < 5p < 6s < 4f < 5d < 6p < 7s < 5f < 6d < 7p
+\end{equation}
+
+Los elementos en la tabla periódica se organizan en bloques según el último subnivel que se está llenando:
+\begin{itemize}
+    \item \textbf{Bloque $s$}: Grupo 1-2 + He (2 columnas)
+    \item \textbf{Bloque $p$}: Grupo 13-18 (6 columnas)
+    \item \textbf{Bloque $d$}: Metales de transición (10 columnas)
+    \item \textbf{Bloque $f$}: Lantánidos y actínidos (14 columnas)
+\end{itemize}
+
+\newpage
+
+% =============================================================================
+\section{Aplicaciones Avanzadas}
+% =============================================================================
+
+\subsection{Molécula de Hidrógeno ($H_2$)}
+La formación del enlace covalente en la molécula de hidrógeno se explica mediante la antisimetrización de las funciones de onda de los dos electrones.
+
+El Hamiltoniano molecular es:
+\begin{equation}
+    \ham = \ham_1 + \ham_2 + \frac{e^2}{4\pi\epsilon_0} \left( \frac{1}{R} - \frac{1}{r_{1A}} - \frac{1}{r_{1B}} - \frac{1}{r_{2A}} - \frac{1}{r_{2B}} + \frac{1}{r_{12}} \right)
+\end{equation}
+
+Donde $A$ y $B$ son los núcleos, $R$ es la distancia internuclear, y $r_{iA}$, $r_{iB}$ son las distancias de cada electrón a cada núcleo.
+
+\subsubsection{Estado singlete (enlace)}
+La función de onda espacial simétrica:
+\begin{equation}
+    \Psi_S(\vec{r}_1, \vec{r}_2) = \frac{1}{\sqrt{2(1+|S|^2)}} \left[ \phi_A(\vec{r}_1)\phi_B(\vec{r}_2) + \phi_B(\vec{r}_1)\phi_A(\vec{r}_2) \right] \times \frac{1}{\sqrt{2}} \left[ |\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle \right]
+\end{equation}
+
+Donde $\phi_A$ y $\phi_B$ son orbitales centrados en los núcleos A y B respectivamente. Esta configuración conduce a un enlace covalente estable.
+
+\subsubsection{Estado triplete (antienlace)}
+La función de onda espacial antisimétrica:
+\begin{equation}
+    \Psi_A(\vec{r}_1, \vec{r}_2) = \frac{1}{\sqrt{2(1-|S|^2)}} \left[ \phi_A(\vec{r}_1)\phi_B(\vec{r}_2) - \phi_B(\vec{r}_1)\phi_A(\vec{r}_2) \right] \times \frac{1}{\sqrt{2}} \left[ |\uparrow\uparrow\rangle, \text{etc.} \right]
+\end{equation}
+
+Esta configuración conduce a un estado antienlace, sin formación de molécula estable.
+
+\subsection{Efecto de Espín en el Enlace Químico}
+La energía de intercambio $K$ determina si un estado enlazante tiene menor o mayor energía:
+\begin{itemize}
+    \item Para el singlete (espines antiparalelos): La energía es $E_S = J + K$. Como $K > 0$, la energía es mayor.
+    \item Para el triplete (espines paralelos): La energía es $E_T = J - K$. Como $K > 0$, la energía es menor.
+\end{itemize}
+
+Sin embargo, la inclusión de las integrales de Coulomb $J$ y los términos de repulsión nuclear determinan que el estado singlete sea el enlazante para el $H_2$.
+
+\newpage
+
+% =============================================================================
+\section{Formulario de Referencia Rápida}
+% =============================================================================
+
+\begin{table}[h]
+\centering
+\caption{Formulario Resumido --- Partículas Idénticas (Cap. 8)}
+\vspace{0.3cm}
+\small
+\begin{tabular}{p{5cm} p{10.5cm}}
+\toprule
+\textbf{Concepto / Cantidad} & \textbf{Ecuación Matemática} \\
+\midrule
+\textbf{Operador de permutación} & $\perm_{12} \Psi(\vec{r}_1, \vec{r}_2) = \Psi(\vec{r}_2, \vec{r}_1)$ \\[0.2cm]
+\textbf{Autovalores de permutación} & $\perm_{12}^2 = \hat{I} \implies \lambda = \pm 1$ \\[0.2cm]
+\textbf{Bosones (espín entero)} & $\perm_{12}\Psi_S = +\Psi_S$ (simétrica) \\[0.2cm]
+\textbf{Fermiones (espín semientero)} & $\perm_{12}\Psi_A = -\Psi_A$ (antisimétrica) \\[0.2cm]
+\midrule
+\textbf{Función simétrica (2 partículas)} & $\Psi_S^{nm} = \frac{1}{\sqrt{2}}[\psi_n(1)\psi_m(2) + \psi_m(1)\psi_n(2)]$ \\[0.2cm]
+\textbf{Función antisimétrica (2 partículas)} & $\Psi_A^{nm} = \frac{1}{\sqrt{2}}[\psi_n(1)\psi_m(2) - \psi_m(1)\psi_n(2)]$ \\[0.2cm]
+\textbf{Determinante de Slater ($N$ fermiones)} & $\Psi_A = \frac{1}{\sqrt{N!}} \det[\psi_i(j)]$ \\[0.2cm]
+\midrule
+\textbf{Integral de Coulomb} & $J = \int |\psi_a(1)|^2 |\psi_b(2)|^2 V_{12} \text{d}^3r_1 \text{d}^3r_2$ \\[0.2cm]
+\textbf{Integral de intercambio} & $K = \int \psi_a^*(1)\psi_b^*(2) V_{12} \psi_b(1)\psi_a(2) \text{d}^3r_1 \text{d}^3r_2$ \\[0.2cm]
+\textbf{Energía de intercambio} & $\Delta E = 2K$ \\[0.2cm]
+\midrule
+\textbf{Energía de un electrón ($Z$, nivel $n$)} & $E_n = -\frac{Z^2 E_1}{n^2} = -\frac{Z^2 \times 13.6 \text{ eV}}{n^2}$ \\[0.2cm]
+\textbf{Ocupación máxima (subnivel $l$)} & $N_{\max} = 2(2l + 1)$ \\[0.2cm]
+\textbf{Regla de Madelung (orden de llenado)} & $1s < 2s < 2p < 3s < 3p < 4s < 3d < \dots$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+% =============================================================================
+\section{Ejemplos de Uso Resueltos}
+% =============================================================================
+
+\subsection{Ejemplo 1: Dos fermiones en pozo infinito 1D}
+\textbf{Problema:} Dos electrones (fermiones de espín 1/2) en un pozo infinito 1D de longitud $L$. Hallar la energía y función de onda del estado fundamental.
+
+\subsubsection{Solución}
+\begin{enumerate}
+    \item Los estados individuales son $\psi_n(x) = \sqrt{2/L} \sin(n\pi x/L)$ con $E_n = n^2 E_1$.
+    \item Por el principio de exclusión de Pauli, los dos electrones \textbf{no pueden} estar en el mismo estado $(n, m_s)$.
+    \item Para minimizar la energía, colocamos un electrón en $(n=1, \uparrow)$ y el otro en $(n=1, \downarrow)$.
+    \item La parte espacial es: $\psi_1(x_1)\psi_1(x_2)$ (simétrica bajo intercambio).
+    \item La parte de espín es el singlete: $\frac{1}{\sqrt{2}}[|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle]$ (antisimétrica).
+    \item La función de onda total es \textbf{antisimétrica} (como requiere el principio de Pauli para fermiones).
+    \item La energía es: $E_{\text{base}} = E_1 + E_1 = 2E_1 = \frac{\pi^2 \hbar^2}{mL^2}$.
+\end{enumerate}
+
+\textbf{Respuesta:} $E_{\text{base}} = 2E_1 = \frac{\pi^2 \hbar^2}{mL^2}$, con función de onda antisimétrica producto del orbital $1s$ espacial simétrico y el espín singlete antisimétrico.
+
+% -----------------------------------------------------------------------------
+\subsection{Ejemplo 2: Tres fermiones en pozo infinito 1D}
+\textbf{Problema:} Tres fermiones de espín 1/2 en un pozo infinito 1D de longitud $L$. Hallar la energía del estado fundamental.
+
+\subsubsection{Solución}
+\begin{enumerate}
+    \item Cada nivel de energía $n$ puede albergar como máximo 2 fermiones (uno con $\uparrow$ y otro con $\downarrow$).
+    \item Para minimizar la energía con 3 fermiones:
+    \begin{itemize}
+        \item 2 fermiones en $n = 1$ (uno con espín arriba, otro con espín abajo).
+        \item 1 fermión en $n = 2$ (con cualquier espín).
+    \end{itemize}
+    \item La energía es:
+    \begin{equation}
+        E_{\text{base}} = E_1 + E_1 + E_2 = 2E_1 + 4E_1 = 6E_1 = \frac{6\pi^2 \hbar^2}{2mL^2}
+    \end{equation}
+\end{enumerate}
+
+\textbf{Respuesta:} $E_{\text{base}} = 6E_1 = \frac{3\pi^2 \hbar^2}{mL^2}$.
+
+% -----------------------------------------------------------------------------
+\subsection{Ejemplo 3: N fermiones de espín 1/2 en pozo infinito 1D}
+\textbf{Problema:} Generalizar para $N$ fermiones de espín 1/2 en un pozo infinito 1D.
+
+\subsubsection{Solución}
+\begin{enumerate}
+    \item Cada nivel $n$ se llena con 2 fermiones (espines $\uparrow$ y $\downarrow$).
+    \item Para $N$ fermiones, ocupamos los niveles $n = 1, 2, \dots, N/2$ (si $N$ es par) o $n = 1, 2, \dots, (N+1)/2$ con el último nivel parcialmente lleno (si $N$ es impar).
+    \item La energía del estado fundamental es:
+    \begin{equation}
+        E_{\text{base}} = 2 \sum_{n=1}^{N/2} E_n = 2E_1 \sum_{n=1}^{N/2} n^2 = 2E_1 \frac{(N/2)(N/2+1)(N+1)}{6}
+    \end{equation}
+    Para $N$ par:
+    \begin{equation}
+        E_{\text{base}} = \frac{N(N+2)(N+1)}{12} E_1
+    \end{equation}
+\end{enumerate}
+
+\textbf{Nota:} Para $N = 6$ fermiones de espín $3/2$ (como en el problema resuelto anteriormente), cada nivel tiene 4 estados de espín y la fórmula se modifica correspondientemente.
+
+\newpage
+
+% =============================================================================
+\section{Síntesis y Comparativa de Conceptos}
+% =============================================================================
+
+\subsection{Bosones vs. Fermiones}
+
+\begin{table}[h]
+\centering
+\caption{Comparación entre Bosones y Fermiones}
+\vspace{0.3cm}
+\small
+\begin{tabular}{p{3.5cm} p{5.5cm} p{5.5cm}}
+\toprule
+\textbf{Característica} & \textbf{Bosones} & \textbf{Fermiones} \\
+\midrule
+\textbf{Espín} & Entero ($0, 1, 2, \dots$) & Semientero ($1/2, 3/2, \dots$) \\
+\addlinespace
+\textbf{Simetría de onda} & Simétrica: $\perm_{12}\Psi = +\Psi$ & Antisimétrica: $\perm_{12}\Psi = -\Psi$ \\
+\addlinespace
+\textbf{Exclusión de Pauli} & No aplica (pueden estar en el mismo estado) & Sí aplica (no pueden estar en el mismo estado) \\
+\addlinespace
+\textbf{Ejemplos} & Fotones, piones, $^4$He, bosones W/Z & Electrones, protones, neutrones, $^3$He, quarks \\
+\addlinespace
+\textbf{Distribución} & Bose-Einstein: $\langle n \rangle = \frac{1}{e^{(\epsilon-\mu)/kT}-1}$ & Fermi-Dirac: $\langle n \rangle = \frac{1}{e^{(\epsilon-\mu)/kT}+1}$ \\
+\addlinespace
+\textbf{Estado fundamental} & Todos en el mismo nivel $n=1$ & Ocupación ascendente: 2 por nivel $n$ \\
+\addlinespace
+\textbf{Energía intercambio} & Favorece estados con mayor ocupación & Favorece estados con espines paralelos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Aplicaciones Físicas Importantes}
+
+\begin{itemize}
+    \item \textbf{Condensado de Bose-Einstein}: A temperaturas extremadamente bajas, los bosones pueden condensarse en el estado de menor energía, formando un superflujo macroscópico.
+    
+    \item \textbf{Materia degenerada de fermiones}: En estrellas enanas blancas y estrellas de neutrones, la presión de degeneración de Fermi (consecuencia del principio de exclusión) evita el colapso gravitacional.
+    
+    \item \textbf{Superconductividad}: Los pares de Cooper (electrones con espines antiparalelos que se comportan como bosones) pueden condensarse y conducir electricidad sin resistencia.
+    
+    \item \textbf{Enlace químico}: La antisimetrización de las funciones de onda de los electrones determina la estructura molecular y las propiedades químicas de los elementos.
+\end{itemize}
+
+\subsection{Conclusiones del Capítulo}
+\begin{enumerate}
+    \item Las partículas idénticas en mecánica cuántica son \textbf{absolutamente indistinguibles}, a diferencia de la mecánica clásica.
+    \item El principio de permutación conduce a dos tipos de partículas: bosones (simétricos) y fermiones (antisimétricos).
+    \item El principio de exclusión de Pauli es una consecuencia directa de la antisimetrización para fermiones.
+    \item La tabla periódica de los elementos se explica completamente mediante el principio de Pauli y el orden de llenado de los orbitales.
+    \item La energía de intercambio $K$ es un efecto puramente cuántico sin análogo clásico, y determina propiedades fundamentales como el enlace químico y el magnetismo.
+\end{enumerate}
+
+\end{document}
