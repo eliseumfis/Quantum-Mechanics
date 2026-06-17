@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\geometry{margin=2.5cm, headheight=14pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Examen 3 -- Mecánica Cuántica}
+\fancyhead[R]{Teoría de Perturbaciones}
+\fancyfoot[C]{\thepage}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lap}{\hat{L}}
+
+\title{\textbf{Examen 3: Teoría de Perturbaciones}\\[0.3cm]
+\large Basado en Zettili, Cap.\ 9 -- Métodos de Aproximación}
+\author{Licenciatura en Física}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{center}
+\textit{Tiempo estimado: 2 horas \quad|\quad Puntaje total: 100 puntos}
+\end{center}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Instrucciones:}
+\begin{itemize}[nosep]
+    \item Muestre todo el desarrollo para recibir crédito parcial.
+    \item Use notación de Dirac y unidades naturales donde sea apropiado.
+    \item Verifique dimensiones y límites conocidos en cada respuesta.
+    \item Los problemas están ordenados de menor a mayor dificultad.
+\end{itemize}
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+% ============================================================
+\section*{Parte I: Teoría y Derivaciones (30 puntos)}
+% ============================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+
+% --- Pregunta 1 ---
+\item \textbf{(10 pts)} Considere el Hamiltoniano no perturbado $\hat{H}_0$ con autoestados $\ket{n^{(0)}}$ y autovalores $E_n^{(0)}$. Se aplica una perturbación independiente del tiempo $\hat{H}'$.
+
+\begin{enumerate}[label=\alph*)]
+    \item Derive la expresión para la corrección de primer orden a la energía $E_n^{(1)}$ partiendo de la ecuación de Schrödinger perturbada.
+    \item Derive la corrección de primer orden a la función de onda $\ket{n^{(1)}}$.
+    \item ¿Cuál es la condición de validez de la teoría de perturbaciones? Explique físicamente por qué.
+\end{enumerate}
+
+\vspace{0.5cm}
+
+% --- Pregunta 2 ---
+\item \textbf{(10 pts)} Considere un sistema con nivel degenerado: $\hat{H}_0 \ket{\phi_i^{(0)}} = E^{(0)} \ket{\phi_i^{(0)}}$ para $i = 1, 2, \dots, g$.
+
+\begin{enumerate}[label=\alph*)]
+    \item Explique por qué la teoría de perturbaciones no degenerada falla en este caso.
+    \item Derive la ecuación secular que determina las correcciones de primer orden $E^{(1)}$.
+    \item ¿Qué condiciones debe cumplir la matriz de perturbación $\langle \phi_i^{(0)} | \hat{H}' | \phi_j^{(0)} \rangle$ para que el método funcione?
+\end{enumerate}
+
+\vspace{0.5cm}
+
+% --- Pregunta 3 ---
+\item \textbf{(10 pts)} Para la teoría de perturbaciones dependiente del tiempo $\hat{H}(t) = \hat{H}_0 + \hat{H}'(t)$:
+
+\begin{enumerate}[label=\alph*)]
+    \item Escriba la expresión general para los coeficientes de transición $c_n^{(1)}(t)$.
+    \item Derive la Regla de Oro de Fermi para transiciones a estados en el continuo.
+    \item Explique físicamente el significado de la densidad de estados $\rho(E_n)$ en la regla de oro.
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1cm}
+\hrule
+\vspace{0.5cm}
+
+% ============================================================
+\section*{Parte II: Problemas de Cálculo (55 puntos)}
+% ============================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, start=4]
+
+% --- Problema 4 ---
+\item \textbf{(12 pts)} \textbf{Oscilador armónico perturbado.}\\
+El Hamiltoniano del oscilador armónico unidimensional es $\hat{H}_0 = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2 \hat{x}^2$. Se añade la perturbación:
+\[
+\hat{H}' = \lambda \hat{x}^3
+\]
+\begin{enumerate}[label=\alph*)]
+    \item Calcule la corrección de primer orden a la energía del estado fundamental $\ket{0}$ y del primer estado excitado $\ket{1}$.
+    \item Calcule la corrección de primer orden a la función de onda del estado fundamental.
+    \item ¿Qué sucede con la corrección de segundo orden $E_0^{(2)}$? Justifique su respuesta calculando el valor necesario.
+\end{enumerate}
+
+\textit{Sugerencia:} Use los operadores de creación y destrucción:
+$\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger)$.
+
+\vspace{0.5cm}
+
+% --- Problema 5 ---
+\item \textbf{(12 pts)} \textbf{Efecto Stark lineal en hidrógeno.}\\
+Un átomo de hidrógeno se coloca en un campo eléctrico uniforme $\mathbf{E} = \mathcal{E} \hat{z}$. La perturbación es $\hat{H}' = e\mathcal{E} \hat{z}$.
+
+\begin{enumerate}[label=\alph*)]
+    \item Demuestre que la corrección de primer orden a la energía del estado fundamental ($n=1$) es cero.
+    \item Calcule la corrección de segundo orden a la energía del estado fundamental $1s$.
+    \item El estado $2p$ ($m=0$) está degenerado con $2s$. Calcule las correcciones de primer orden considerando la perturbación en el subespacio degenerado $\{2s, 2p_0\}$.
+\end{enumerate}
+
+\textit{Nota:} $\bra{1s} \hat{z} \ket{2s} = -\frac{2^7}{3^5} a_0 \approx -0.745\, a_0$.
+
+\vspace{0.5cm}
+
+% --- Problema 6 ---
+\item \textbf{(12 pts)} \textbf{Perturbación de segundo orden.}\\
+Considere el Hamiltoniano perturbado:
+\[
+\hat{H} = \hat{H}_0 + \lambda \hat{V}
+\]
+donde $\hat{H}_0$ tiene autoestados $\ket{n}$ con energías $E_n = n\hbar\omega$ ($n = 0, 1, 2, \dots$), y la perturbación es:
+\[
+\hat{V} = \ket{0}\bra{2} + \ket{2}\bra{0}
+\]
+\begin{enumerate}[label=\alph*)]
+    \item Calcule la corrección de primer orden $E_0^{(1)}$.
+    \item Calcule la corrección de segundo orden $E_0^{(2)}$.
+    \item Si la perturbación fuera $\hat{V}' = \lambda \ket{1}\bra{3}$, ¿cuál sería $E_0^{(2)}$? Explique la diferencia.
+\end{enumerate}
+
+\vspace{0.5cm}
+
+% --- Problema 7 ---
+\item \textbf{(10 pts)} \textbf{Método variacional.}\\
+Use el método variacional para estimar la energía del estado fundamental del oscilador anarmónico:
+\[
+\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2} m \omega^2 \hat{x}^2 + \lambda \hat{x}^4 \quad (\lambda > 0)
+\]
+\begin{enumerate}[label=\alph*)]
+    \item Use como función de prueba $\psi(x) = A e^{-\alpha x^2/2}$ donde $\alpha$ es un parámetro variacional. Normalice la función.
+    \item Calcule el valor esperado $\bra{\psi} \hat{H} \ket{\psi}$ en términos de $\alpha$.
+    \item Minimice respecto a $\alpha$ para encontrar el valor óptimo. Para el caso $\lambda \ll m\omega^3/\hbar$, encuentre una expresión aproximada para $\alpha$ y la energía.
+\end{enumerate}
+
+\vspace{0.5cm}
+
+% --- Problema 8 ---
+\item \textbf{(9 pts)} \textbf{Método WKB.}\\
+Use el método WKB para encontrar los niveles de energía del pozo de potencial infinito de longitud $L$.
+
+\begin{enumerate}[label=\alph*)]
+    \item Identifique los puntos clásicos forbidden $x_1$ y $x_2$.
+    \item Plantee la integral de cuantización.
+    \item Resuelva la integral y muestre que se recuperan los niveles de energía exactos:
+    \[
+    E_n = \frac{n^2 \pi^2 \hbar^2}{2mL^2}, \quad n = 1, 2, 3, \dots
+    \]
+    \item Interprete por qué WKB da el resultado exacto para este potencial.
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1cm}
+\hrule
+\vspace{0.5cm}
+
+% ============================================================
+\section*{Parte III: Problema Conceptual (15 puntos)}
+% ============================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, start=9]
+
+% --- Problema 9 ---
+\item \textbf{(15 pts)} \textbf{Comparación de métodos.}\\
+Considere el potencial anarmónico $V(x) = \frac{1}{2}m\omega^2 x^2 + \lambda x^4$ con $\lambda > 0$.
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{(5 pts)} ¿Por qué la teoría de perturbaciones es válida para este sistema cuando $\lambda$ es pequeño? ¿Cuál sería la corrección de primer orden a la energía del estado fundamental?
+    \item \textbf{(5 pts)} ¿Por qué el método variacional es más apropiado que las perturbaciones para valores moderados de $\lambda$? Discuta las ventajas.
+    \item \textbf{(5 pts)} ¿Podría aplicarse el método WKB a este potencial? Si es así, ¿en qué régimen de energías sería más preciso? Justifique su respuesta.
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1cm}
+\hrule
+\vspace{0.5cm}
+
+% ============================================================
+\section*{Fórmulas de Apoyo}
+% ============================================================
+
+\begin{multicols}{2}
+\textbf{Operadores de oscilador:}
+\[
+\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger)
+\]
+\[
+\hat{p} = i\sqrt{\frac{m\hbar\omega}{2}}(\hat{a}^\dagger - \hat{a})
+\]
+
+\columnbreak
+
+\textbf{Valores dematrix elementales:}
+\[
+\hat{a}\ket{n} = \sqrt{n}\ket{n-1}
+\]
+\[
+\hat{a}^\dagger\ket{n} = \sqrt{n+1}\ket{n+1}
+\]
+\end{multicols}
+
+\vspace{0.3cm}
+
+\begin{multicols}{2}
+\textbf{Perturbación no degenerada:}
+\[
+E_n^{(1)} = \langle n^{(0)} | \hat{H}' | n^{(0)} \rangle
+\]
+\[
+E_n^{(2)} = \sum_{m \neq n} \frac{|\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle|^2}{E_n^{(0)} - E_m^{(0)}}
+\]
+
+\columnbreak
+
+\textbf{Regla de oro de Fermi:}
+\[
+\Gamma_{i \to n} = \frac{2\pi}{\hbar} |\langle n | \hat{H}' | i \rangle|^2 \rho(E_n)
+\]
+\end{multicols}
+
+\vspace{0.3cm}
+
+\begin{multicols}{2}
+\textbf{Método variacional:}
+\[
+E_0 \leq \frac{\langle \Psi_{trial} | \hat{H} | \Psi_{trial} \rangle}{\langle \Psi_{trial} | \Psi_{trial} \rangle}
+\]
+
+\columnbreak
+
+\textbf{WKB (condición de cuantización):}
+\[
+\int_{x_1}^{x_2} p(x)\, dx = \left(n + \frac{1}{2}\right)\pi\hbar
+\]
+\end{multicols}
+
+\vspace{1cm}
+\begin{center}
+\textit{--- Fin del examen ---}
+\end{center}
+
+\end{document}

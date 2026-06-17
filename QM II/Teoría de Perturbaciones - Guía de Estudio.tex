@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\geometry{margin=2.5cm, headheight=30pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\leftmark}
+\fancyhead[RO]{\rightmark}
+\fancyfoot[C]{\thepage}
+
+\newcommand{\eps}{\varepsilon}
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{defbox}[1][]{
+  colback=blue!5!white,
+  colframe=blue!50!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{formbox}[1][]{
+  colback=red!5!white,
+  colframe=red!60!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{ejbox}[1][]{
+  colback=green!5!white,
+  colframe=green!50!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{notbox}[1][]{
+  colback=yellow!5!white,
+  colframe=yellow!60!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Teoría de Perturbaciones en Mecánica Cuántica}\\[0.5cm]
+\large Guía completa de estudio\\
+Basado en Zettili, Cap.\ 9}
+\author{Licenciatura en Física}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\tableofcontents
+\newpage
+
+%=================================================================
+\chapter{Introducción}
+%=================================================================
+
+En la mayoría de los sistemas cuánticos reales, la ecuación de Schrödinger no se puede resolver exactamente. La \textbf{teoría de perturbaciones} es un método sistemático para obtener soluciones aproximadas cuando el Hamiltoniano real $\hat{H}$ puede escribirse como:
+
+\[
+\hat{H} = \hat{H}_0 + \lambda \hat{H}'
+\]
+
+donde:
+\begin{itemize}[nosep]
+  \item $\hat{H}_0$: Hamiltoniano \textbf{no perturbado} (cuya solución es conocida).
+  \item $\hat{H}'$: \textbf{Perturbación} (término pequeño que se añade).
+  \item $\lambda$: Parámetro pequeño \textbf{adimensional} ($0 \leq \lambda \leq 1$) que controla la magnitud de la perturbación.
+\end{itemize}
+
+\begin{defbox}[Idea central]
+Si conocemos los autoestados $\ket{n^{(0)}}$ y autovalores $E_n^{(0)}$ de $\hat{H}_0$, podemos expresar las soluciones de $\hat{H}$ como \textbf{expansiones en series de potencias} de $\lambda$:
+\[
+E_n = E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2 E_n^{(2)} + \cdots
+\]
+\[
+\ket{n} = \ket{n^{(0)}} + \lambda \ket{n^{(1)}} + \lambda^2 \ket{n^{(2)}} + \cdots
+\]
+\end{defbox}
+
+\noindent Los superíndices $(0), (1), (2), \dots$ denotan el \textbf{orden} de la corrección, no potencias.
+
+\begin{formbox}[Condiciones de validez]
+La teoría de perturbaciones es válida cuando:
+\[
+|\bra{n^{(0)}} \hat{H}' \ket{m^{(0)}}| \ll |E_n^{(0)} - E_m^{(0)}| \quad \text{para todo } m \neq n
+\]
+Es decir, la perturbación debe ser \textbf{pequeña} comparada con la separación de niveles del sistema no perturbado.
+\end{formbox}
+
+%=================================================================
+\chapter{Perturbaciones Independientes del Tiempo (No Degeneradas)}
+%=================================================================
+
+\section{Setup del problema}
+
+Consideramos:
+\[
+\hat{H} = \hat{H}_0 + \lambda \hat{H}', \qquad \hat{H}_0 \ket{n^{(0)}} = E_n^{(0)} \ket{n^{(0)}}
+\]
+
+Suponemos que los autoestados $\ket{n^{(0)}}$ forman una base ortonormal:
+\[
+\langle m^{(0)} | n^{(0)} \rangle = \delta_{mn}
+\]
+
+\section{Correcciones de primer orden}
+
+\subsection{Energía}
+
+\begin{formbox}[Corrección de energía de primer orden]
+\[
+\boxed{E_n^{(1)} = \langle n^{(0)} | \hat{H}' | n^{(0)} \rangle}
+\]
+Es el \textbf{valor esperado} de la perturbación en el estado no perturbado.
+\end{formbox}
+
+\textbf{Derivación:} Partimos de la ecuación de Schrödinger:
+\[
+(\hat{H}_0 + \lambda \hat{H}')\ket{n} = E_n \ket{n}
+\]
+Sustituimos las expansiones:
+\[
+\hat{H}_0 \ket{n^{(0)}} + \lambda(\hat{H}_0 \ket{n^{(1)}} + \hat{H}' \ket{n^{(0)}}) + \cdots = E_n^{(0)} \ket{n^{(0)}} + \lambda(E_n^{(0)} \ket{n^{(1)}} + E_n^{(1)} \ket{n^{(0)}}) + \cdots
+\]
+Igualando coeficientes de $\lambda^1$:
+\[
+\hat{H}_0 \ket{n^{(1)}} + \hat{H}' \ket{n^{(0)}} = E_n^{(0)} \ket{n^{(1)}} + E_n^{(1)} \ket{n^{(0)}}
+\]
+Multiplicando por $\bra{n^{(0)}}$ por la izquierda:
+\[
+\underbrace{\bra{n^{(0)}} \hat{H}_0}_{E_n^{(0)} \bra{n^{(0)}}} \ket{n^{(1)}} + \bra{n^{(0)}} \hat{H}' \ket{n^{(0)}} = E_n^{(0)} \underbrace{\langle n^{(0)} | n^{(1)} \rangle}_{= 0} + E_n^{(1)}
+\]
+\[
+\Rightarrow E_n^{(1)} = \langle n^{(0)} | \hat{H}' | n^{(0)} \rangle
+\]
+
+\subsection{Función de onda}
+
+\begin{formbox}[Corrección de función de onda de primer orden]
+\[
+\boxed{\ket{n^{(1)}} = \sum_{m \neq n} \frac{\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle}{E_n^{(0)} - E_m^{(0)}} \ket{m^{(0)}}}
+\]
+\end{formbox}
+
+\textbf{Derivación:} Expandimos $\ket{n^{(1)}}$ en la base de autoestados de $\hat{H}_0$:
+\[
+\ket{n^{(1)}} = \sum_m c_m \ket{m^{(0)}}
+\]
+De la ecuación de primer orden, multiplicando por $\bra{m^{(0)}}$:
+\[
+\bra{m^{(0)}} \hat{H}_0 \ket{n^{(1)}} + \bra{m^{(0)}} \hat{H}' \ket{n^{(0)}} = E_n^{(0)} \bra{m^{(0)}} \ket{n^{(1)}} + E_n^{(1)} \bra{m^{(0)}} \ket{n^{(0)}}
+\]
+\[
+E_m^{(0)} c_m + \bra{m^{(0)}} \hat{H}' \ket{n^{(0)}} = E_n^{(0)} c_m + E_n^{(1)} \delta_{mn}
+\]
+Para $m \neq n$:
+\[
+c_m = \frac{\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle}{E_n^{(0)} - E_m^{(0)}}
+\]
+
+\begin{notbox}[Condición importante]
+La corrección $\ket{n^{(1)}}$ diverge si $E_n^{(0)} = E_m^{(0)}$ para algún $m \neq n$. En ese caso, se debe usar la \textbf{teoría de perturbaciones degenerada} (Capítulo siguiente).
+\end{notbox}
+
+\section{Correcciones de segundo orden}
+
+\subsection{Energía}
+
+\begin{formbox}[Corrección de energía de segundo orden]
+\[
+\boxed{E_n^{(2)} = \sum_{m \neq n} \frac{|\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle|^2}{E_n^{(0)} - E_m^{(0)}}}
+\]
+\end{formbox}
+
+\textbf{Derivación:} Igualando coeficientes de $\lambda^2$ en la ecuación de Schrödinger:
+\[
+\hat{H}_0 \ket{n^{(2)}} + \hat{H}' \ket{n^{(1)}} = E_n^{(0)} \ket{n^{(2)}} + E_n^{(1)} \ket{n^{(1)}} + E_n^{(2)} \ket{n^{(0)}}
+\]
+Multiplicando por $\bra{n^{(0)}}$:
+\[
+\bra{n^{(0)}} \hat{H}' \ket{n^{(1)}} = E_n^{(1)} \langle n^{(0)} | n^{(1)} \rangle + E_n^{(2)}
+\]
+Eligiendo $\langle n^{(0)} | n^{(1)} \rangle = 0$ (normalización), y sustituyendo $\ket{n^{(1)}}$:
+\[
+E_n^{(2)} = \sum_{m \neq n} \frac{|\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle|^2}{E_n^{(0)} - E_m^{(0)}}
+\]
+
+\begin{formbox}[Energía total hasta segundo orden]
+\[
+\boxed{E_n \approx E_n^{(0)} + \langle n^{(0)} | \hat{H}' | n^{(0)} \rangle + \sum_{m \neq n} \frac{|\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle|^2}{E_n^{(0)} - E_m^{(0)}}}
+\]
+\end{formbox}
+
+\section{Ejemplo: Oscilador armónico con perturbación $H' = \lambda x^4$}
+
+\begin{ejbox}[Ejemplo 1 --- Corrección de energía de primer orden]
+El Hamiltoniano perturbado es:
+\[
+\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2 \hat{x}^2 + \lambda \hat{x}^4
+\]
+Calculemos $E_n^{(1)}$ para el oscilador armónico.
+
+Usando $\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger)$:
+\[
+\hat{x}^4 = \left(\frac{\hbar}{2m\omega}\right)^2 (\hat{a} + \hat{a}^\dagger)^4
+\]
+El valor esperado en $\ket{n}$ requiere que el número de operadores $\hat{a}$ iguale al de $\hat{a}^\dagger$. De las 16 combinaciones, solo sobreviven las que tienen 2 $\hat{a}$ y 2 $\hat{a}^\dagger$:
+\[
+E_n^{(1)} = \lambda \left(\frac{\hbar}{2m\omega}\right)^2 \cdot 6n(n-1) + 6n + 6n^2 + 6n + \cdots
+\]
+Después de un cálculo cuidadoso (ver Zettili):
+\[
+\boxed{E_n^{(1)} = \frac{3\lambda\hbar^2}{2m^2\omega^2}\left(n^2 + n + \frac{1}{2}\right)}
+\]
+Para el estado fundamental ($n=0$):
+\[
+E_0^{(1)} = \frac{3\lambda\hbar^2}{4m^2\omega^2}
+\]
+\end{ejbox}
+
+\begin{ejbox}[Ejemplo 2 --- Corrección de segundo orden]
+Para el estado fundamental del oscilador armónico con $H' = \lambda x^3$:
+
+\[
+E_0^{(2)} = \sum_{m \neq 0} \frac{|\langle m | \lambda \hat{x}^3 | 0 \rangle|^2}{E_0 - E_m}
+\]
+
+Solo sobreviven los términos con $m = 1$ y $m = 3$ (por las reglas de selección de $\hat{x}$):
+
+\[
+\langle 1 | \hat{x}^3 | 0 \rangle = \left(\frac{\hbar}{2m\omega}\right)^{3/2} \langle 1 | (\hat{a} + \hat{a}^\dagger)^3 | 0 \rangle = \left(\frac{\hbar}{2m\omega}\right)^{3/2} \sqrt{6}
+\]
+\[
+\langle 3 | \hat{x}^3 | 0 \rangle = \left(\frac{\hbar}{2m\omega}\right)^{3/2} \sqrt{6}
+\]
+
+\[
+E_0^{(2)} = \lambda^2 \left(\frac{\hbar}{2m\omega}\right)^3 \left[\frac{6}{E_0 - E_1} + \frac{6}{E_0 - E_3}\right] = \lambda^2 \left(\frac{\hbar}{2m\omega}\right)^3 \left[\frac{6}{-\hbar\omega} + \frac{6}{-3\hbar\omega}\right]
+\]
+\[
+\boxed{E_0^{(2)} = -\frac{\lambda^2 \hbar^4}{4m^3\omega^3}}
+\]
+\end{ejbox}
+
+\section{Ejemplo: Efecto Stark lineal en hidrógeno}
+
+\begin{ejbox}[Ejemplo 3 --- Efecto Stark]
+Un átomo de hidrógeno en campo eléctrico uniforme $\mathcal{E}$ en la dirección $z$:
+\[
+\hat{H}' = e\mathcal{E} \hat{z}
+\]
+
+\textbf{Estado fundamental ($n=1$):} Por simetría par del estado $1s$, $\langle 1s | \hat{z} | 1s \rangle = 0$. No hay efecto Stark lineal de primer orden.
+
+\textbf{Segundo orden:}
+\[
+E_{1s}^{(2)} = e^2\mathcal{E}^2 \sum_{n \neq 1} \frac{|\langle 1s | \hat{z} | n \rangle|^2}{E_1 - E_n}
+\]
+El resultado es:
+\[
+\boxed{E_{1s}^{(2)} = -\frac{9}{4} a_0^3 e^2 \mathcal{E}^2}
+\]
+donde $a_0$ es el radio de Bohr. La energía \textbf{disminuye} con el campo, lo que corresponde a un \textbf{desplazamiento hacia rojo}.
+\end{ejbox}
+
+%=================================================================
+\chapter{Perturbaciones Independientes del Tiempo (Degeneradas)}
+%=================================================================
+
+\section{El problema de la degeneración}
+
+Cuando varios estados $\ket{\phi_1^{(0)}}, \ket{\phi_2^{(0)}}, \dots, \ket{\phi_g^{(0)}}$ tienen la \textbf{misma energía} $E^{(0)}$ (degeneración $g$), la fórmula para $\ket{n^{(1)}}$ \textbf{diverge} porque el denominador $E_n^{(0)} - E_m^{(0)} = 0$.
+
+\begin{defbox}[Solución]
+En lugar de expandir en \textit{todos} los autoestados de $\hat{H}_0$, expandimos \textbf{solo dentro del subespacio degenerado}. Las nuevas funciones base se eligen de modo que la matriz de perturbación sea \textbf{diagonal}.
+\end{defbox}
+
+\section{Método de la ecuación secular}
+
+Sea $\{\ket{\phi_i^{(0)}}\}_{i=1}^g$ el subespacio degenerado. Definimos:
+\[
+W_{ij} = \langle \phi_i^{(0)} | \hat{H}' | \phi_j^{(0)} \rangle
+\]
+
+\begin{formbox}[Ecuación secular]
+Las correcciones de energía de primer orden $E^{(1)}$ son las \textbf{autovalores} de la matriz $W$:
+\[
+\boxed{\det\left(W_{ij} - E^{(1)} \delta_{ij}\right) = 0}
+\]
+\[
+\det\begin{pmatrix}
+W_{11} - E^{(1)} & W_{12} & \cdots & W_{1g} \\
+W_{21} & W_{22} - E^{(1)} & \cdots & W_{2g} \\
+\vdots & \vdots & \ddots & \vdots \\
+W_{g1} & W_{g2} & \cdots & W_{gg} - E^{(1)}
+\end{pmatrix} = 0
+\]
+\end{formbox}
+
+\section{Procedimiento paso a paso}
+
+\begin{enumerate}[nosep]
+  \item Identificar el subespacio degenerado $\{\ket{\phi_i^{(0)}}\}$.
+  \item Calcular la matriz de perturbación $W_{ij} = \langle \phi_i^{(0)} | \hat{H}' | \phi_j^{(0)} \rangle$.
+  \item Resolver la ecuación secular $\det(W - E^{(1)} I) = 0$.
+  \item Para cada autovalor $E_k^{(1)}$, encontrar el autovector asociado (que define las \textbf{nuevas funciones base}).
+  \item Ahora se puede aplicar la teoría no degenerada para órdenes superiores.
+\end{enumerate}
+
+\section{Ejemplo: Hidrógeno en campo eléctrico (nivel $n=2$)}
+
+\begin{ejbox}[Ejemplo 4 --- Degeneracion en n=2]
+Los estados degenerados son $\ket{2s}$, $\ket{2p_0}$, $\ket{2p_1}$, $\ket{2p_{-1}}$.
+
+La perturbación $\hat{H}' = e\mathcal{E} \hat{z}$ tiene elementos de matriz:
+\[
+\langle 2s | \hat{z} | 2p_0 \rangle \neq 0, \qquad \langle 2p_m | \hat{z} | 2p_{m'} \rangle = 0 \;\forall\, m, m'
+\]
+\[
+\langle 2s | \hat{z} | 2s \rangle = 0, \qquad \langle 2p_0 | \hat{z} | 2p_0 \rangle = 0
+\]
+
+La matriz relevante en el subespacio $\{2s, 2p_0\}$ es:
+\[
+W = e\mathcal{E} \begin{pmatrix}
+0 & \langle 2s | \hat{z} | 2p_0 \rangle \\
+\langle 2p_0 | \hat{z} | 2s \rangle & 0
+\end{pmatrix}
+\]
+
+Sea $d = \langle 2s | \hat{z} | 2p_0 \rangle = -\frac{2^7}{3^5} a_0 \approx -0.745\, a_0$. La ecuación secular:
+\[
+\det\begin{pmatrix} -E^{(1)} & e\mathcal{E}\, d \\ e\mathcal{E}\, d^* & -E^{(1)} \end{pmatrix} = 0 \implies (E^{(1)})^2 = (e\mathcal{E}|d|)^2
+\]
+
+\[
+\boxed{E^{(1)} = \pm e\mathcal{E} |d| \approx \pm 0.745\, e\mathcal{E}\, a_0}
+\]
+
+Los estados corregidos son combinaciones lineales de $2s$ y $2p_0$:
+\[
+\ket{\psi_{\pm}} = \frac{1}{\sqrt{2}}(\ket{2s} \pm \ket{2p_0})
+\]
+Esto es el \textbf{efecto Stark lineal} en hidrógeno.
+\end{ejbox}
+
+%=================================================================
+\chapter{Perturbaciones Dependientes del Tiempo}
+%=================================================================
+
+\section{Hamiltoniano dependiente del tiempo}
+
+\[
+\hat{H}(t) = \hat{H}_0 + \hat{H}'(t)
+\]
+
+donde $\hat{H}'(t)$ varía con el tiempo (por ejemplo, un campo electromagnético oscilante).
+
+\section{Expansión en base}
+
+Expandimos la función de onda en la base de autoestados de $\hat{H}_0$:
+\[
+\ket{\Psi(t)} = \sum_n c_n(t) e^{-i E_n^{(0)} t / \hbar} \ket{n^{(0)}}
+\]
+
+Los coeficientes $c_n(t)$ satisfacen:
+\[
+i\hbar \dot{c}_n(t) = \sum_m c_m(t) \langle n^{(0)} | \hat{H}'(t) | m^{(0)} \rangle \, e^{i(E_n^{(0)} - E_m^{(0)})t/\hbar}
+\]
+
+\section{Aproximación de primer orden}
+
+Si la perturbación es pequeña, asumimos $c_m(t) \approx \delta_{mi}$ (el sistema permanece en el estado inicial $\ket{i^{(0)}}$):
+
+\begin{formbox}[Coeficiente de transición de primer orden]
+\[
+\boxed{c_n^{(1)}(t) = \frac{1}{i\hbar} \int_0^t \langle n^{(0)} | \hat{H}'(t') | i^{(0)} \rangle \, e^{i\omega_{ni} t'} \, dt'}
+\]
+donde $\omega_{ni} = \frac{E_n^{(0)} - E_i^{(0)}}{\hbar}$ es la frecuencia de transición.
+\end{formbox}
+
+\begin{formbox}[Probabilidad de transición]
+\[
+\boxed{P_{i \to n}(t) = |c_n^{(1)}(t)|^2}
+\]
+\end{formbox}
+
+\section{Casos importantes}
+
+\subsection{Perturbación constante encendida en $t=0$}
+
+$\hat{H}'(t) = \hat{H}' \Theta(t)$ (función escalón de Heaviside):
+
+\[
+c_n^{(1)}(t) = \frac{\langle n^{(0)} | \hat{H}' | i^{(0)} \rangle}{\hbar \omega_{ni}} \left(1 - e^{i\omega_{ni}t}\right)
+\]
+\[
+P_{i \to n}(t) = \frac{4|\langle n^{(0)} | \hat{H}' | i^{(0)} \rangle|^2}{\hbar^2 \omega_{ni}^2} \sin^2\left(\frac{\omega_{ni} t}{2}\right)
+\]
+
+\subsection{Perturbación armónica (campo electromagnético)}
+
+$\hat{H}'(t) = \hat{V} e^{-i\omega t} + \hat{V}^\dagger e^{i\omega t}$:
+
+\[
+c_n^{(1)}(t) = \frac{\langle n^{(0)} | \hat{V} | i^{(0)} \rangle}{i\hbar} \cdot \frac{e^{i(\omega_{ni} - \omega)t} - 1}{i(\omega_{ni} - \omega)}
+\]
+\[
+P_{i \to n}(t) = \frac{|\langle n^{(0)} | \hat{V} | i^{(0)} \rangle|^2}{\hbar^2} \cdot \frac{\sin^2\left[(\omega_{ni} - \omega)t/2\right]}{[(\omega_{ni} - \omega)/2]^2}
+\]
+
+La probabilidad es máxima cuando $\omega \approx \omega_{ni}$ (\textbf{resonancia}).
+
+\section{Regla de Oro de Fermi}
+
+Cuando el estado final $\ket{n}$ está en el \textbf{continuo} (o cuando hay muchos estados finales degenerados), introducimos la \textbf{densidad de estados} $\rho(E_n)$.
+
+\begin{formbox}[Regla de Oro de Fermi]
+\[
+\boxed{\Gamma_{i \to n} = \frac{2\pi}{\hbar} |\langle n | \hat{H}' | i \rangle|^2 \rho(E_n)}
+\]
+donde $\Gamma_{i \to n}$ es la \textbf{tasa de transición} por unidad de tiempo (probabilidad por segundo).
+\end{formbox}
+
+\begin{notbox}[Interpretación]
+\begin{itemize}[nosep]
+  \item $\rho(E_n)$: número de estados finales por unidad de energía disponibles en $E_n$.
+  \item La tasa es \textbf{constante} en el tiempo (transiciones exponenciales).
+  \item Aplicable cuando la perturbación actúa por tiempo suficientemente largo.
+\end{itemize}
+\end{notbox}
+
+\begin{ejbox}[Ejemplo 5 --- Transición $1s \to 2p$ en hidrógeno]
+Para el átomo de hidrógeno en un campo eléctrico oscilante $\mathcal{E}(t) = \mathcal{E}_0 \cos(\omega t)$:
+\[
+\hat{H}' = e\mathcal{E}_0 \hat{z} \cos(\omega t)
+\]
+La tasa de transición es:
+\[
+\Gamma_{1s \to 2p} = \frac{2\pi}{\hbar} \cdot \frac{e^2 \mathcal{E}_0^2}{4} |\langle 2p | \hat{z} | 1s \rangle|^2 \cdot \rho(E_{2p})
+\]
+\end{ejbox}
+
+%=================================================================
+\chapter{Resumen de Fórmulas}
+%=================================================================
+
+\begin{multicols}{2}
+
+\section*{No degenerada}
+
+\textbf{Energía (1er orden):}
+\[
+E_n^{(1)} = \langle n^{(0)} | \hat{H}' | n^{(0)} \rangle
+\]
+
+\columnbreak
+
+\textbf{Energía (2do orden):}
+\[
+E_n^{(2)} = \sum_{m \neq n} \frac{|\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle|^2}{E_n^{(0)} - E_m^{(0)}}
+\]
+\end{multicols}
+
+\vspace{0.5cm}
+
+\begin{multicols}{2}
+
+\textbf{Función de onda (1er orden):}
+\[
+\ket{n^{(1)}} = \sum_{m \neq n} \frac{\langle m^{(0)} | \hat{H}' | n^{(0)} \rangle}{E_n^{(0)} - E_m^{(0)}} \ket{m^{(0)}}
+\]
+
+\columnbreak
+
+\textbf{Ecuación secular (degenerada):}
+\[
+\det(W_{ij} - E^{(1)}\delta_{ij}) = 0
+\]
+\end{multicols}
+
+\vspace{0.5cm}
+
+\begin{multicols}{2}
+
+\textbf{Coeficiente de transición:}
+\[
+c_n^{(1)}(t) = \frac{1}{i\hbar} \int_0^t \langle n | \hat{H}'(t') | i \rangle e^{i\omega_{ni}t'} dt'
+\]
+
+\columnbreak
+
+\textbf{Regla de Oro de Fermi:}
+\[
+\Gamma_{i \to n} = \frac{2\pi}{\hbar} |\langle n | \hat{H}' | i \rangle|^2 \rho(E_n)
+\]
+\end{multicols}
+
+\vspace{0.5cm}
+
+\section*{Operadores del oscilador armónico}
+\[
+\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger), \qquad \hat{p} = i\sqrt{\frac{m\hbar\omega}{2}}(\hat{a}^\dagger - \hat{a})
+\]
+\[
+\hat{a}\ket{n} = \sqrt{n}\ket{n-1}, \qquad \hat{a}^\dagger\ket{n} = \sqrt{n+1}\ket{n+1}
+\]
+
+%=================================================================
+\chapter{Consejos y Errores Comunes}
+%=================================================================
+
+\begin{enumerate}[nosep]
+  \item \textbf{Siempre verificar la condición de validez:} $|\bra{m} \hat{H}' \ket{n}| \ll |E_n - E_m|$ antes de aplicar perturbaciones.
+  
+  \item \textbf{Manejar la degeneración:} Si $E_n^{(0)} = E_m^{(0)}$, \textbf{nunca} usar la fórmula no degenerada. Primero diagonalizar en el subespacio degenerado.
+  
+  \item \textbf{Reglas de selección:} Muchos elementos de matriz se anulan por simetría. Antes de calcular una suma infinita, identificar qué términos sobreviven.
+  
+  \item \textbf{Verificar dimensiones:} Las correcciones de energía deben tener dimensiones de energía. Si no es asíinded, hay un error.
+  
+  \item \textbf{Límites conocidos:} Cuando $\lambda \to 0$, las correcciones deben tender a cero. Verificar esto.
+  
+  \item \textbf{Normalización:} En correcciones de función de onda, $\langle n^{(0)} | n^{(1)} \rangle = 0$ por normalización.
+  
+  \item \textbf{Signo de las correcciones:} $E_n^{(2)}$ puede ser positivo o negativo. Si el estado se ``aproxima'' a otro, la corrección es negativa (atracción).
+\end{enumerate}
+
+%=================================================================
+\chapter{Ejercicios de Práctica}
+%=================================================================
+
+\begin{enumerate}[nosep]
+
+\item \textbf{(Básico)} Para el oscilador armónico con $H' = \lambda x^2$, calcule $E_n^{(1)}$ y $E_n^{(2)}$.
+
+\item \textbf{(Básico)} Un electrón en un campo eléctrico uniforme $\mathcal{E}$ en dirección $x$. Para el estado fundamental de la caja unidimensional (pozo infinito de longitud $L$), calcule $E_1^{(1)}$ con $H' = e\mathcal{E} x$.
+
+\item \textbf{(Intermedio)} El Hamiltoniano $\hat{H} = \hat{H}_0 + \lambda \hat{x} \hat{p}$ con $\hat{H}_0$ siendo el oscilador armónico. Calcule $E_0^{(1)}$ y $E_0^{(2)}$.
+
+\item \textbf{(Intermedio)} Para el efecto Zeeman normal en hidrógeno ($H' = \frac{e}{2m} B L_z$), calcule las correcciones de primer orden a los niveles $n=2$.
+
+\item \textbf{(Avanzado)} Use la Regla de Oro de Fermi para calcular la tasa de transición $2p \to 1s$ en hidrógeno por emisión espontánea de un fotón.
+
+\item \textbf{(Avanzado)} Para el oscilador armónico en 3D con perturbación $H' = \lambda x y$, determine la corrección de primer orden al nivel $n = 0 + 1 + 0 = 1$ (degenerado).
+
+\end{enumerate}
+
+\vspace{1cm}
+\begin{center}
+\textit{--- Fin de la guía de estudio ---}
+\end{center}
+
+\end{document}
