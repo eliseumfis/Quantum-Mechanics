@@ -1,0 +1,602 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\geometry{margin=2.5cm, headheight=30pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\leftmark}
+\fancyhead[RO]{\rightmark}
+\fancyfoot[C]{\thepage}
+
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{defbox}[1][]{
+  colback=blue!5!white,
+  colframe=blue!50!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{formbox}[1][]{
+  colback=red!5!white,
+  colframe=red!60!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{ejbox}[1][]{
+  colback=green!5!white,
+  colframe=green!50!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{notbox}[1][]{
+  colback=yellow!5!white,
+  colframe=yellow!60!black,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Teor\'{\i}a de Dispersi\'on en Mec\'anica Cu\'antica}\\[0.5cm]
+\large Gu\'{\i}a completa de estudio\\
+Basado en Zettili, Cap.\ 10}
+\author{Licenciatura en F\'{\i}sica}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\tableofcontents
+\newpage
+
+%=================================================================
+\chapter{Introducci\'on a la Dispersi\'on}
+%=================================================================
+
+La teor\'{\i}a de dispersi\'on estudia c\'omo una part\'{\i}cula incidente se modifica al interactuar con un potencial. Es uno de los herramientas m\'as importantes de la f\'{\i}sica cu\'antica, con aplicaciones en f\'{\i}sica nuclear, part\'{\i}culas, y condensed matter.
+
+\section{Descripci\'on f\'{\i}sica del problema}
+
+\begin{defbox}[Configuraci\'on de dispersi\'on]
+Una part\'{\i}cula con momento $\mathbf{p} = \hbar \mathbf{k}$ incidente desde $z \to -\infty$ interact\'ua con un potencial $V(r)$ que se anula para $r > a$ (potencial de alcance finito). La part\'{\i}cula es dispersada en todas las direcciones.
+\end{defbox}
+
+\begin{center}
+\textbf{[Diagrama]} Part\'{\i}cula incidente con momento $\mathbf{k}$ proveniente de $z \to -\infty$, potencial $V(r)$ centrado en el origen, ondas esf\'ericas dispersadas en todas las direcciones con momento $\mathbf{k}'$.
+\end{center}
+
+\section{Ondas planas y secci\'on eficaz}
+
+La funci\'on de onda asint\'otica de una part\'{\i}cula libre es una onda plana:
+\[
+\psi_{\text{inc}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}}
+\]
+Despu\'es de la dispersi\'on, la funci\'on de onda se comporta como:
+\[
+\psi(\mathbf{r}) \xrightarrow{r \to \infty} e^{i\mathbf{k}\cdot\mathbf{r}} + f(\theta, \phi) \frac{e^{ikr}}{r}
+\]
+
+\begin{defbox}[Amplitud de dispersi\'on]
+El factor $f(\theta, \phi)$ se llama \textbf{amplitud de dispersi\'on}. Tiene dimensiones de longitud y determina la probabilidad de dispersi\'on en cada direcci\'on.
+\end{defbox}
+
+\begin{formbox}[Secci\'on eficaz differential]
+\[
+\boxed{\frac{d\sigma}{d\Omega} = |f(\theta, \phi)|^2}
+\]
+Representa la probabilidad de dispersi\'on por unidad de \'angulo s\'olido. Dimensiones: $[L]^2$.
+\end{formbox}
+
+\begin{formbox}[Secci\'on eficaz total]
+\[
+\boxed{\sigma_{\text{total}} = \int |f(\theta, \phi)|^2 \, d\Omega = \int_0^{2\pi} \int_0^{\pi} |f(\theta, \phi)|^2 \sin\theta \, d\theta \, d\phi}
+\]
+Es la probabilidad total de dispersi\'on. Dimensiones: $[L]^2$ (\'area efectiva del blanco).
+\end{formbox}
+
+\section{Teorema \'onico}
+
+El teorema \'onico relaciona la secci\'on eficaz total con la parte imaginaria de la amplitud de dispersi\'on en direcci\'on forward ($\theta = 0$):
+
+\begin{formbox}[Teorema \'onico]
+\[
+\boxed{\sigma_{\text{total}} = \frac{4\pi}{k} \, \text{Im}\, f(0)}
+\]
+\end{formbox}
+
+\begin{notbox}[Importancia]
+El teorema \'onico es exacto para potenciales el\'asticos (sin absorci\'on). Vincula una cantidad medible (secci\'on eficaz) con una propiedad de la amplitud de dispersi\'on.
+\end{notbox}
+
+%=================================================================
+\chapter{Aproximaci\'on de Born}
+%=================================================================
+
+La aproximaci\'on de Born es el m\'etodo perturbativo para calcular amplitudes de dispersi\'on. Es v\'alida cuando el potencial es \textbf{débil} compared to la energ\'{\i}a cin\'etica de la part\'{\i}cula.
+
+\section{Ecuaci\'on de Lippmann-Schwinger}
+
+La ecuaci\'on de Schr\"odinger para dispersi\'on es:
+\[
+(\nabla^2 + k^2) \psi(\mathbf{r}) = \frac{2m}{\hbar^2} V(\mathbf{r}) \psi(\mathbf{r})
+\]
+
+Esta ecuaci\'on se puede reescribir en forma integral (ecuaci\'on de Lippmann-Schwinger):
+\[
+\psi(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}} + \frac{2m}{\hbar^2} \int G_0(\mathbf{r} - \mathbf{r}') V(\mathbf{r}') \psi(\mathbf{r}') \, d^3r'
+\]
+
+\begin{defbox}[Funci\'on de Green libre]
+\[
+G_0(\mathbf{r} - \mathbf{r}') = -\frac{1}{4\pi} \frac{e^{ik|\mathbf{r} - \mathbf{r}'|}}{|\mathbf{r} - \mathbf{r}'|}
+\]
+Es la soluci\'on libre de $(\nabla^2 + k^2) G_0 = \delta^3(\mathbf{r} - \mathbf{r}')$.
+\end{defbox}
+
+\section{Aproximaci\'on de Born de primer orden}
+
+En la aproximaci\'on de Born, reemplazamos $\psi(\mathbf{r}')$ por la onda plana $e^{i\mathbf{k}\cdot\mathbf{r}'}$ dentro de la integral:
+
+\begin{formbox}[Amplitud de dispersi\'on de Born]
+\[
+\boxed{f^{(1)}(\theta) = -\frac{m}{2\pi\hbar^2} \int e^{-i\mathbf{k}'\cdot\mathbf{r}} V(\mathbf{r}) e^{i\mathbf{k}\cdot\mathbf{r}} \, d^3r = -\frac{m}{2\pi\hbar^2} \tilde{V}(\mathbf{q})}
+\]
+donde:
+\begin{itemize}[nosep]
+  \item $\mathbf{q} = \mathbf{k}' - \mathbf{k}$ es el \textbf{momento transferido}.
+  \item $\tilde{V}(\mathbf{q})$ es la transformada de Fourier del potencial.
+\end{itemize}
+\end{formbox}
+
+\begin{formbox}[Momentum transfer]
+\[
+\boxed{q = |\mathbf{k}' - \mathbf{k}| = 2k\sin\left(\frac{\theta}{2}\right)}
+\]
+Para dispersi\'on el\'astica (misma energ\'{\i}a): $|\mathbf{k}'| = |\mathbf{k}| = k$.
+\end{formbox}
+
+\section{Aproximaci\'on de Born de segundo orden}
+
+La correcci\'on de segundo orden se obtiene iterando la ecuaci\'on de Lippmann-Schwinger:
+
+\[
+\psi^{(2)}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}} + \int G_0(\mathbf{r} - \mathbf{r}') V(\mathbf{r}') \psi^{(1)}(\mathbf{r}') \, d^3r'
+\]
+
+\begin{formbox}[Born de segundo orden]
+\[
+\boxed{f^{(2)}(\theta) = -\frac{m}{2\pi\hbar^2} \int e^{-i\mathbf{k}'\cdot\mathbf{r}} V(\mathbf{r}) \left[\frac{2m}{\hbar^2} \int G_0(\mathbf{r} - \mathbf{r}') V(\mathbf{r}') e^{i\mathbf{k}\cdot\mathbf{r}'} \, d^3r'\right] d^3r}
+\]
+\end{formbox}
+
+\section{Ejemplos de potenciales}
+
+\subsection{Esfera dura (potencial de alcance $a$)}
+
+\[
+V(r) = \begin{cases} V_0 & r \leq a \\ 0 & r > a \end{cases}
+\]
+
+\begin{ejbox}[Ejemplo 1 --- Esfera dura]
+La amplitud de Born es:
+\[
+f(\theta) = -\frac{2mV_0 a^3}{3\hbar^2} \cdot \frac{3[\sin(qa) - qa\cos(qa)]}{(qa)^3}
+\]
+donde $q = 2k\sin(\theta/2)$.
+
+Para $qa \ll 1$ (baja energ\'{\i}a): $f(\theta) \approx -\frac{2mV_0 a^3}{3\hbar^2}$ (independiente del \'angulo).
+
+Para $qa \gg 1$ (alta energ\'{\i}a): la dispersi\'on es predominantemente forward.
+\end{ejbox}
+
+\subsection{Potencial de Yukawa}
+
+\[
+V(r) = \frac{V_0 e^{-\mu r}}{r}
+\]
+
+\begin{ejbox}[Ejemplo 2 --- Yukawa]
+\[
+f(\theta) = -\frac{2mV_0}{\hbar^2} \cdot \frac{1}{q^2 + \mu^2}
+\]
+Para $\mu \to 0$ (potencial coulombiano $V_0/r$): $f(\theta) = -\frac{2mV_0}{\hbar^2 q^2}$.
+
+La secci\'on eficaz differential es:
+\[
+\frac{d\sigma}{d\Omega} = \frac{4m^2V_0^2}{\hbar^4 (q^2 + \mu^2)^2} = \frac{4m^2V_0^2}{\hbar^4 [4k^2\sin^2(\theta/2) + \mu^2]^2}
+\]
+\end{ejbox}
+
+\subsection{Oscilador armónico esf\'erico}
+
+\[
+V(r) = \frac{1}{2} m \omega^2 r^2 \quad (r \leq a), \qquad V(r) = 0 \quad (r > a)
+\]
+
+La transformada de Fourier de este potencial se calcula directamente y la amplitud de Born depende de funciones esf\'ericas de Bessel.
+
+\section{Validez de la aproximaci\'on de Born}
+
+\begin{formbox}[Condici\'on de validez]
+La aproximaci\'on de Born es v\'alida cuando:
+\[
+\left|\frac{2m}{\hbar^2} \int_0^{\infty} r V(r) \, dr\right| \ll k
+\]
+Es decir, el potencial debe ser \textbf{suave} y \textbf{débil} compared a la energ\'{\i}a cin\'etica.
+\end{formbox}
+
+\begin{notbox}[Comparaci\'on con perturbaciones]
+La aproximaci\'on de Born es an\'aloga a la teor\'{\i}a de perturbaciones: el potencial $V(r)$ act\'ua como ``perturbaci\'on'' sobre la onda libre $e^{i\mathbf{k}\cdot\mathbf{r}}$.
+\end{notbox}
+
+%=================================================================
+\chapter{An\'alisis de Ondas Parciales}
+%=================================================================
+
+Para potenciales esf\'ericamente sim\'etricos $V(r)$, es conveniente expandir la funci\'on de onda en arm\'onicos esf\'ericos.
+
+\section{Expansi\'on en ondas parciales}
+
+\begin{defbox}[Expansi\'on de ondas parciales]
+\[
+\boxed{\psi(\mathbf{r}) = \sum_{l=0}^{\infty} i^l (2l+1) e^{i\delta_l} R_l(r) P_l(\cos\theta)}
+\]
+donde $R_l(r)$ son las funciones radiales y $\delta_l$ son los \textbf{desfases}.
+\end{defbox}
+
+Para $r \to \infty$ (fuera del potencial), las funciones radiales se comportan como:
+\[
+R_l(r) \xrightarrow{r \to \infty} \frac{1}{kr} \sin\left(kr - \frac{l\pi}{2} + \delta_l\right)
+\]
+
+\section{Desfases $\delta_l$}
+
+\begin{defbox}[Significado f\'{\i}sico de los desfases]
+El desfase $\delta_l$ es la diferencia de fase entre la onda radial dispersada y la onda libre. Codifica toda la informaci\'on sobre la interacci\'on potencial para el momento angular $l$.
+\end{defbox}
+
+\begin{formbox}[Amplitud de dispersi\'on en t\'erminos de desfases]
+\[
+\boxed{f(\theta) = \frac{1}{2ik} \sum_{l=0}^{\infty} (2l+1) \left(e^{2i\delta_l} - 1\right) P_l(\cos\theta) = \frac{1}{k} \sum_{l=0}^{\infty} (2l+1) e^{i\delta_l} \sin(\delta_l) P_l(\cos\theta)}
+\]
+\end{formbox}
+
+\begin{formbox}[Secci\'on eficaz total]
+\[
+\boxed{\sigma_{\text{total}} = \frac{4\pi}{k^2} \sum_{l=0}^{\infty} (2l+1) \sin^2(\delta_l)}
+\]
+\end{formbox}
+
+\begin{formbox}[Secci\'on eficaz de extinci\'on]
+\[
+\boxed{\sigma_{\text{ext}} = \frac{4\pi}{k^2} \sum_{l=0}^{\infty} (2l+1) \sin^2(\delta_l)}
+\]
+En ausencia de absorci\'on: $\sigma_{\text{ext}} = \sigma_{\text{total}}$.
+\end{formbox}
+
+\section{An\'alisis de resonancias}
+
+\begin{defbox}[Resonancia]
+Una resonancia ocurre cuando $\delta_l$ pasa r\'apido por $\pi/2$ (o un m\'ultiplo impar de $\pi/2$). F\'{\i}sicamente, la part\'{\i}cula ``se queda'' atrapada temporalmente en la regi\'on del potencial.
+\end{defbox}
+
+\begin{formbox}[Forma de Breit-Wigner]
+Cerca de una resonancia en energ\'{\i}a $E_R$:
+\[
+\sin^2(\delta_l) \approx \frac{(\Gamma/2)^2}{(E - E_R)^2 + (\Gamma/2)^2}
+\]
+donde $\Gamma$ es el \textbf{ancho de la resonancia} (inverso del tiempo de vida del estado virtual).
+\end{formbox}
+
+\begin{formbox}[Contribuci\'on resonante a la secci\'on eficaz]
+\[
+\boxed{\sigma_{\text{res}} \approx \frac{4\pi}{k^2} \frac{(2l+1)(\Gamma/2)^2}{(E - E_R)^2 + (\Gamma/2)^2}}
+\]
+Esta es una distribuci\'on de Breit-Wigner (an\'aloga a la de Lorentz en espectroscop\'{\i}a).
+\end{formbox}
+
+\section{L\'{\i}mites de bajo y alto momento angular}
+
+\begin{itemize}[nosep]
+  \item \textbf{Bajo momento angular ($l$ peque\~{n}o):} Las ondas parciales ``sienten'' el potencial. Contribuyen significativamente a $\sigma$.
+  \item \textbf{Alto momento angular ($l$ grande):} La barrera centr\'{\i}fuga $l(l+1)\hbar^2/(2mr^2)$ impide que la part\'{\i}cula penetre la regi\'on del potencial. $\delta_l \to 0$ r\'apido.
+  \item \textbf{Truncamiento:} En la pr\'actica, la serie se trunca en $l_{\max} \approx ka$, donde $a$ es el alcance del potencial.
+\end{itemize}
+
+\section{Ejemplo: Pozo de potencial esf\'erico}
+
+\begin{ejbox}[Ejemplo 3 --- Pozo esf\'erico]
+\[
+V(r) = \begin{cases} -V_0 & r \leq a \\ 0 & r > a \end{cases}
+\]
+
+Para $l = 0$ (onda $s$), la funci\'on radial dentro del pozo satisface:
+\[
+u''(r) + \left[k'^2\right] u(r) = 0, \quad k' = \sqrt{\frac{2m(E + V_0)}{\hbar^2}}
+\]
+Fuera del pozo:
+\[
+u''(r) + k^2 u(r) = 0, \quad k = \sqrt{\frac{2mE}{\hbar^2}}
+\]
+
+El desfase se obtiene de la condici\'on de continuidad en $r = a$:
+\[
+\tan(\delta_0) = \frac{k \tan(k'a) - k' \tan(ka)}{k' + k \tan(k'a)\tan(ka)}
+\]
+
+\textbf{Resonancias:} Aparecen cuando $k'a \approx (n + 1/2)\pi$, es decir, cuando el pozo ``casi'' contiene un estado enlazado.
+\end{ejbox}
+
+%=================================================================
+\chapter{Dispersi\'on de Esp\'{\i}n}
+%=================================================================
+
+\section{Esp\'{\i}n y part\'{\i}culas id\'enticas}
+
+Cuando la part\'{\i}cula tiene esp\'{\i}n, o cuando se dispersan part\'{\i}culas id\'enticas, la amplitud de dispersi\'on se modifica.
+
+\section{Dispersi\'on de electr\'ones (esp\'{\i}n 1/2)}
+
+Para un electr\'on incidente en un potencial esf\'ericamente sim\'etrico, la amplitud de dispersi\'on depende del esp\'{\i}n:
+\[
+f(\theta) = g(\theta) + h(\theta) \, \boldsymbol{\sigma} \cdot \hat{\mathbf{n}}
+\]
+donde $\hat{\mathbf{n}} = (\hat{\mathbf{k}} \times \hat{\mathbf{k}}')/|\hat{\mathbf{k}} \times \hat{\mathbf{k}}'|$ es el vector normal al plano de dispersi\'on.
+
+\begin{formbox}[Secci\'on eficaz con esp\'{\i}n]
+\[
+\boxed{\frac{d\sigma}{d\Omega} = |g(\theta)|^2 + |h(\theta)|^2}
+\]
+El t\'ermino de interferencia se promedia sobre los estados de esp\'{\i}n iniciales.
+\end{formbox}
+
+\section{Dispersi\'on de part\'{\i}culas id\'enticas}
+
+\begin{defbox}[Simetrizaci\'on]
+Para part\'{\i}culas id\'enticas, la amplitud de dispersi\'on se modifica seg\'un la estad\'{\i}stica:
+\begin{itemize}[nosep]
+  \item \textbf{Bosones:} $f(\theta) + f(\pi - \theta)$ (sim\'etrica)
+  \item \textbf{Fermiones:} $f(\theta) - f(\pi - \theta)$ (antisim\'etrica)
+\end{itemize}
+\end{defbox}
+
+\begin{formbox}[Secci\'on eficaz para part\'{\i}culas id\'enticas]
+\[
+\boxed{\frac{d\sigma}{d\Omega} = |f(\theta) \pm f(\pi - \theta)|^2}
+\]
+donde $+$ es para bosones y $-$ para fermiones.
+\end{formbox}
+
+\begin{ejbox}[Ejemplo 4 --- Dispersi\'on de alfa-alfa]
+Los n\'ucleos de helio (part\'{\i}culas $\alpha$) son bosones con esp\'{\i}n 0. La secci\'on eficaz es:
+\[
+\frac{d\sigma}{d\Omega} = |f(\theta) + f(\pi - \theta)|^2
+\]
+A $\theta = 90°$: $f(\pi/2) + f(\pi/2) = 2f(\pi/2)$, por lo tanto $\sigma(\pi/2) = 4|f(\pi/2)|^2$.
+
+Para fermiones (como protones): $\sigma(\pi/2) = 0$ por antisimetr\'{\i}a.
+\end{ejbox}
+
+%=================================================================
+\chapter{Problema de dos cuerpos y centro de masa}
+%=================================================================
+
+\section{Reducci\'on al problema de un cuerpo}
+
+El problema real de dispersi\'on involucra dos part\'{\i}culas. Se reduce al problema de una part\'{\i}ula usando coordenas de centro de masa y relativas.
+
+\begin{formbox}[Masa reducida]
+\[
+\boxed{\mu = \frac{m_1 m_2}{m_1 + m_2}}
+\]
+\end{formbox}
+
+\begin{formbox}[Momento relativo]
+\[
+\boxed{\mathbf{k} = \frac{\mu}{\hbar} \mathbf{v}_{\text{rel}}}
+\]
+donde $\mathbf{v}_{\text{rel}} = \mathbf{v}_1 - \mathbf{v}_2$.
+\end{formbox}
+
+\begin{formbox}[Energ\'{\i}a en el CM]
+\[
+\boxed{E = \frac{\hbar^2 k^2}{2\mu} = \frac{1}{2}\mu v_{\text{rel}}^2}
+\]
+\end{formbox}
+
+\section{Secci\'on eficaz en el laboratorio vs.\ CM}
+
+\begin{formbox}[Transformaci\'on de secci\'on eficaz]
+\[
+\boxed{\left(\frac{d\sigma}{d\Omega}\right)_{\text{lab}} = \left(\frac{d\sigma}{d\Omega}\right)_{\text{CM}} \cdot \frac{d\cos\theta_{\text{CM}}}{d\cos\theta_{\text{lab}}}}
+\]
+\end{formbox}
+
+Para part\'{\i}cula ligeramente m\'as masiva ($m_1 \approx m_2$):
+\[
+\theta_{\text{lab}} \approx \frac{\theta_{\text{CM}}}{2}
+\]
+
+%=================================================================
+\chapter{Dispersi\'on El\'astica e Inel\'astica}
+%=================================================================
+
+\section{Dispersi\'on el\'astica}
+
+La energ\'{\i}a cin\'etica se conserva: $|\mathbf{k}'| = |\mathbf{k}|$. El potencial solo cambia la direcci\'on del momento.
+
+\section{Dispersi\'on inel\'astica}
+
+La part\'{\i}cula puede excitarse, ionizarse, o inducir transiciones:
+\[
+\sigma_{\text{total}} = \sigma_{\text{el}} + \sigma_{\text{inel}} + \sigma_{\text{reac}}
+\]
+
+\begin{formbox}[Teorema de los osciladores (f\'{\i}sica at\'omica)]
+Para un \'atomo en el estado fundamental, la regla de Thomas-Reiche-Kuhn establece:
+\[
+\sum_n (E_n - E_0) |\langle n | \mathbf{r} | 0 \rangle|^2 = \frac{\hbar^2 N}{2m}
+\]
+donde $N$ es el n\'umero de electrones. Esto limita la secci\'on eficaz de fotoabsorci\'on.
+\end{formbox}
+
+%=================================================================
+\chapter{Resumen de F\'ormulas}
+%=================================================================
+
+\begin{multicols}{2}
+
+\section*{Definiciones b\'asicas}
+
+\textbf{Amplitud de dispersi\'on:}
+\[
+\psi \xrightarrow{r\to\infty} e^{i\mathbf{k}\cdot\mathbf{r}} + f(\theta)\frac{e^{ikr}}{r}
+\]
+
+\columnbreak
+
+\textbf{Secci\'on eficaz:}
+\[
+\frac{d\sigma}{d\Omega} = |f(\theta)|^2
+\]
+\end{multicols}
+
+\vspace{0.5cm}
+
+\begin{multicols}{2}
+
+\textbf{Teorema \'onico:}
+\[
+\sigma_{\text{total}} = \frac{4\pi}{k}\text{Im}\,f(0)
+\]
+
+\columnbreak
+
+\textbf{Momentum transfer:}
+\[
+q = 2k\sin(\theta/2)
+\]
+\end{multicols}
+
+\vspace{0.5cm}
+
+\begin{multicols}{2}
+
+\textbf{Born (1er orden):}
+\[
+f(\theta) = -\frac{m}{2\pi\hbar^2}\tilde{V}(\mathbf{q})
+\]
+
+\columnbreak
+
+\textbf{Ondas parciales:}
+\[
+f(\theta) = \frac{1}{k}\sum_l (2l+1)e^{i\delta_l}\sin\delta_l \, P_l(\cos\theta)
+\]
+\end{multicols}
+
+\vspace{0.5cm}
+
+\begin{multicols}{2}
+
+\textbf{Secci\'on total:}
+\[
+\sigma = \frac{4\pi}{k^2}\sum_l (2l+1)\sin^2\delta_l
+\]
+
+\columnbreak
+
+\textbf{Breit-Wigner:}
+\[
+\sigma_{\text{res}} = \frac{4\pi}{k^2}\frac{(2l+1)(\Gamma/2)^2}{(E-E_R)^2+(\Gamma/2)^2}
+\]
+\end{multicols}
+
+\vspace{0.5cm}
+
+\begin{multicols}{2}
+
+\textbf{Part\'{\i}culas id\'enticas:}
+\[
+\frac{d\sigma}{d\Omega} = |f(\theta) \pm f(\pi-\theta)|^2
+\]
+
+\columnbreak
+
+\textbf{Masa reducida:}
+\[
+\mu = \frac{m_1 m_2}{m_1 + m_2}
+\]
+\end{multicols}
+
+%=================================================================
+\chapter{Consejos y Errores Comunes}
+%=================================================================
+
+\begin{enumerate}[nosep]
+  \item \textbf{Born vs.\ ondas parciales:} Born es perturbativo (potencial débil), ondas parciales es exacto (pero requiere series).
+  
+  \item \textbf{Condiciones de frontera:} Las condiciones asint\'oticas son cruciales: $\psi \to e^{i\mathbf{k}\cdot\mathbf{r}} + f(\theta)e^{ikr}/r$.
+  
+  \item \textbf{Masa reducida:} Siempre usar $\mu$, no $m$, en el problema de dos cuerpos.
+  
+  \item \textbf{Identidad de part\'{\i}culas:} Para fermiones a $\theta = 90°$ en CM: $\sigma = 0$ (antisimetr\'{\i}a).
+  
+  \item \textbf{Truncamiento de ondas parciales:} $l_{\max} \approx ka$. Para baja energ\'{\i}a ($ka \ll 1$), solo la onda $s$ contribuye.
+  
+  \item \textbf{Resonancias:} Verificar que $\delta_l$ pase por $\pi/2$. El ancho $\Gamma$ se mide en unidades de energ\'{\i}a.
+  
+  \item \textbf{Unidades:} La secci\'on eficaz tiene dimensiones de $[L]^2$. En nuclear/particle physics se usa el barn ($1\,\text{b} = 10^{-24}\,\text{cm}^2$).
+\end{enumerate}
+
+%=================================================================
+\chapter{Ejercicios de Pr\'actica}
+%=================================================================
+
+\begin{enumerate}[nosep]
+
+\item \textbf{(Básico)} Calcule la amplitud de Born para el potencial de Yukawa $V(r) = V_0 e^{-r/a}/r$. Grafique $d\sigma/d\Omega$ vs.\ $\theta$.
+
+\item \textbf{(Básico)} Para un potencial de esfera dura de radio $a$, calcule la secci\'on eficaz total en la aproximaci\'on de Born. Compare con el resultado cl\'asico.
+
+\item \textbf{(Intermedio)} Para un pozo de potencial esf\'erico profundo $V_0 \gg E$, calcule los desfases $\delta_0$ y $\delta_1$. Determine si hay resonancias.
+
+\item \textbf{(Intermedio)} Un haz de electrones se dispersa de un n\'ucleo con esp\'{\i}n $1/2$. Calcule la amplitud de dispersi\'on considerando la interacci\'on esp\'{\i}n-\'orbita.
+
+\item \textbf{(Avanzado)} Para la dispersi\'on de dos protones, calcule la secci\'on eficaz differential considerando estad\'{\i}stica de Fermi-Dirac y potencial coulombiano.
+
+\item \textbf{(Avanzado)} Use el m\'etodo de Born para calcular la secci\'on eficaz de fotoionizaci\'on del hidr\'ogeno desde el estado $1s$.
+
+\item \textbf{(Avanzado)} Para un potencial de pozo esf\'erico con una barrera, determine las condiciones para que aparezca una resonancia de Breit-Wigner y calcule su ancho.
+
+\end{enumerate}
+
+\vspace{1cm}
+\begin{center}
+\textit{--- Fin de la gu\'{\i}a de estudio ---}
+\end{center}
+
+\end{document}
